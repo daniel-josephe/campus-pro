@@ -23,16 +23,13 @@ function preloadCarouselImages() {
   const urlPattern = /url\(\s*["']?([^)"']+)["']?\s*\)/gi;
 
   for (const state of document.querySelectorAll(".state")) {
-    const carousel = Array.from(state.querySelectorAll(".n")).find((el) => {
-      const s = el.style;
-      return s.width === "1360px" && s.height === "520px" &&
-        s.left === "0px" && s.top === "79px";
-    });
-    if (!carousel) continue;
-
-    const elements = [carousel, ...carousel.querySelectorAll("*")];
-    for (const el of elements) {
-      if (el instanceof HTMLImageElement && el.src) imageUrls.add(el.src);
+    // Состояния скрыты через display:none, поэтому собираем изображения
+    // со всей страницы состояния, а не только с видимой карусели.
+    for (const el of [state, ...state.querySelectorAll("*")]) {
+      if (el instanceof HTMLImageElement) {
+        if (el.currentSrc) imageUrls.add(el.currentSrc);
+        else if (el.src) imageUrls.add(el.src);
+      }
       const style = el.getAttribute("style") || "";
       for (const match of style.matchAll(urlPattern)) {
         const raw = match[1].trim();
@@ -160,6 +157,9 @@ function switchCarousel(current, next, link) {
   const incoming = nextBlock.cloneNode(true);
   incoming.style.opacity = "0";
   incoming.style.pointerEvents = "none";
+  // Клон должен находиться выше соседних секций, иначе они могут
+  // перекрыть его своим фоном во время переключения.
+  incoming.style.zIndex = "9999";
   currentBlock.parentElement.insertBefore(incoming, currentBlock.nextSibling);
 
   const duration = ms(220);
@@ -176,6 +176,7 @@ function switchCarousel(current, next, link) {
     currentBlock.remove();
     incoming.style.removeProperty("opacity");
     incoming.style.removeProperty("pointer-events");
+    incoming.style.removeProperty("z-index");
     outgoingAnimation.cancel();
     incomingAnimation.cancel();
     switching = false;
@@ -183,6 +184,7 @@ function switchCarousel(current, next, link) {
     currentBlock.remove();
     incoming.style.removeProperty("opacity");
     incoming.style.removeProperty("pointer-events");
+    incoming.style.removeProperty("z-index");
     outgoingAnimation.cancel();
     incomingAnimation.cancel();
     switching = false;
