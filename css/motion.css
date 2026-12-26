@@ -114,3 +114,9 @@ body.error-page {
 #n1044-2165 {
   background: #2447d6 !important;
 }
+
+/* При наведении текст первого блока профессий всегда белый. */
+#n1044-2151 .l span,
+#n1044-2165 .l span {
+  color: #fff !important;
+}
