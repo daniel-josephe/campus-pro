@@ -233,22 +233,30 @@ function captureStoryCardPositions(carousel) {
 }
 
 // Карточки плавно появляются без смещения и изменения масштаба.
+// Начальная прозрачность задаётся до вставки в DOM, чтобы исключить
+// короткий кадр с уже видимыми карточками до запуска анимации.
 async function animateStoryCards(carousel) {
   if (still) return;
 
   const cards = Array.from(carousel.children).filter(isStoryCard);
-  const animations = cards.map((card) =>
-    card.animate(
+  const animations = cards.map((card) => {
+    const animation = card.animate(
       [{ opacity: 0 }, { opacity: 1 }],
       {
         duration: 750,
         easing: "cubic-bezier(0.22, 1, 0.36, 1)",
         fill: "both",
       },
-    ),
-  );
+    );
+    return animation;
+  });
 
-  await Promise.all(animations.map((animation) => animation.finished.catch(() => {})));
+  await Promise.all(
+    animations.map(async (animation) => {
+      await animation.finished.catch(() => {});
+      animation.cancel();
+    }),
+  );
 }
 
 async function switchState(next, sourceCard) {
@@ -274,6 +282,12 @@ async function switchState(next, sourceCard) {
     await preloadStateImages(targetTemplate);
 
     const targetCopy = targetTemplate.cloneNode(true);
+    const targetCards = Array.from(targetCopy.children).filter(isStoryCard);
+
+    // Скрываем карточки до вставки в DOM, чтобы браузер не успел
+    // показать их одним кадром без анимации.
+    for (const card of targetCards) card.style.opacity = "0";
+
     // Сохраняем текущий контейнер карусели и заменяем только его детей.
     // Заголовки «Новости» / «История», шапка, подвал и остальные блоки
     // не удаляются, не скрываются и не создаются заново.
