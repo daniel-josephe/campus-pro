@@ -20,7 +20,7 @@ const preloadedCarouselImages = new Map();
 
 function preloadCarouselImages() {
   const imageUrls = new Set();
-  const urlPattern = /url\\(\\s*["']?([^)"']+)["']?\\s*\\)/gi;
+  const urlPattern = /url\(\s*["']?([^)"']+)["']?\s*\)/gi;
 
   for (const state of document.querySelectorAll(".state")) {
     const carousel = Array.from(state.querySelectorAll(".n")).find((el) => {
