@@ -14,40 +14,66 @@ const fit = () => {
 addEventListener("resize", fit);
 fit();
 
-// Заранее загружаем изображения всех вариантов новостей/истории,
-// чтобы при переключении браузеру не приходилось ждать сетевой ответ.
+// Предзагрузка фоновых изображений новостей и истории.
 const preloadedCarouselImages = new Map();
+const imageUrlPattern = /url\\(\\s*(['"]?)(.*?)\\1\\s*\\)/gi;
 
-function preloadCarouselImages() {
-  const imageUrls = new Set();
-  const urlPattern = /url\(\s*["']?([^)"']+)["']?\s*\)/gi;
+function collectStateImageUrls(state) {
+  const urls = new Set();
+  const elements = [state, ...state.querySelectorAll("*")];
 
-  for (const state of document.querySelectorAll(".state")) {
-    // Состояния скрыты через display:none, поэтому собираем изображения
-    // со всей страницы состояния, а не только с видимой карусели.
-    for (const el of [state, ...state.querySelectorAll("*")]) {
-      if (el instanceof HTMLImageElement) {
-        if (el.currentSrc) imageUrls.add(el.currentSrc);
-        else if (el.src) imageUrls.add(el.src);
-      }
-      const style = el.getAttribute("style") || "";
-      for (const match of style.matchAll(urlPattern)) {
-        const raw = match[1].trim();
-        if (!raw || raw.startsWith("data:") || raw.startsWith("blob:")) continue;
+  for (const el of elements) {
+    if (el instanceof HTMLImageElement) {
+      if (el.currentSrc) urls.add(el.currentSrc);
+      else if (el.src) urls.add(el.src);
+    }
+
+    const styles = [
+      el.getAttribute("style") || "",
+      getComputedStyle(el).backgroundImage || "",
+    ];
+
+    for (const style of styles) {
+      for (const match of style.matchAll(imageUrlPattern)) {
+        const raw = match[2].trim();
+        if (!raw || /^(?:data:|blob:)/i.test(raw)) continue;
         try {
-          imageUrls.add(new URL(raw, document.baseURI).href);
+          urls.add(new URL(raw, document.baseURI).href);
         } catch {}
       }
     }
   }
 
-  for (const url of imageUrls) {
-    if (preloadedCarouselImages.has(url)) continue;
-    const image = new Image();
-    image.decoding = "async";
-    image.fetchPriority = "low";
-    image.src = url;
-    preloadedCarouselImages.set(url, image);
+  return urls;
+}
+
+function preloadImage(url) {
+  if (preloadedCarouselImages.has(url)) {
+    return preloadedCarouselImages.get(url).promise;
+  }
+
+  const image = new Image();
+  image.decoding = "async";
+  image.fetchPriority = "high";
+  const promise = new Promise((resolve) => {
+    if (image.complete) return resolve();
+    image.onload = () => resolve();
+    image.onerror = () => resolve();
+  });
+  preloadedCarouselImages.set(url, { image, promise });
+  image.src = url;
+  if (image.complete) return Promise.resolve();
+  return promise;
+}
+
+function preloadStateImages(state) {
+  const urls = collectStateImageUrls(state);
+  return Promise.allSettled([...urls].map(preloadImage));
+}
+
+function preloadCarouselImages() {
+  for (const state of document.querySelectorAll(".state")) {
+    preloadStateImages(state);
   }
 }
 
@@ -132,8 +158,9 @@ addEventListener("pageshow", (e) => {
 });
 let switching = false;
 
-// Новости и история: переключаем состояние без перезагрузки документа.
-function switchState(next) {
+// Новости и история: сначала загружаем изображения целевого состояния,
+// затем показываем его. Это исключает белые карточки во время переключения.
+async function switchState(next) {
   const cur = document.querySelector(".state:not([hidden])");
   close();
   if (!next || cur === next || switching) return;
@@ -141,30 +168,36 @@ function switchState(next) {
 
   const y = scrollY;
   const duration = ms(220);
-  next.hidden = false;
-  scrollTo({ top: y, behavior: "instant" });
 
-  const out = cur.animate(
-    [{ opacity: 1 }, { opacity: 0 }],
-    { duration, easing: "ease-in-out", fill: "forwards" },
-  );
-  const incoming = next.animate(
-    [{ opacity: 0 }, { opacity: 1 }],
-    { duration, easing: "ease-in-out", fill: "both" },
-  );
+  try {
+    await Promise.race([
+      preloadStateImages(next),
+      new Promise((resolve) => setTimeout(resolve, 5000)),
+    ]);
 
-  Promise.all([out.finished, incoming.finished]).then(() => {
-    cur.hidden = true;
-    out.cancel();
-    incoming.cancel();
-    switching = false;
-  }).catch(() => {
-    cur.hidden = true;
     next.hidden = false;
+    scrollTo({ top: y, behavior: "instant" });
+
+    const out = cur.animate(
+      [{ opacity: 1 }, { opacity: 0 }],
+      { duration, easing: "ease-in-out", fill: "forwards" },
+    );
+    const incoming = next.animate(
+      [{ opacity: 0 }, { opacity: 1 }],
+      { duration, easing: "ease-in-out", fill: "both" },
+    );
+
+    await Promise.allSettled([out.finished, incoming.finished]);
+    cur.hidden = true;
     out.cancel();
     incoming.cancel();
+  } catch (error) {
+    console.error("Не удалось переключить состояние страницы:", error);
+    next.hidden = false;
+    cur.hidden = true;
+  } finally {
     switching = false;
-  });
+  }
 }
 addEventListener("click", (e) => {
   if (e.defaultPrevented || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
