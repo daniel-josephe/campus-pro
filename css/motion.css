@@ -122,47 +122,42 @@ body.error-page {
 }
 
 
-/* Плавное переключение только основного содержимого новостей и истории. */
-@supports (view-transition-name: state-content) {
-  .state > .n > .n:nth-child(2) {
-    view-transition-name: state-content;
-  }
 
+
+/* Карточка новости плавно раскрывается в выбранном состоянии. */
+@supports (view-transition-name: selected-story-card) {
   ::view-transition-old(root),
   ::view-transition-new(root) {
     animation: none;
   }
 
-  ::view-transition-old(state-content) {
-    animation: state-content-out 160ms ease-in both;
+  ::view-transition-old(selected-story-card) {
+    animation: selected-card-out 180ms ease-in both;
   }
 
-  ::view-transition-new(state-content) {
-    animation: state-content-in 240ms ease-out both;
+  ::view-transition-new(selected-story-card) {
+    animation: selected-card-in 280ms cubic-bezier(0.2, 0.75, 0.25, 1) both;
   }
 
-  @keyframes state-content-out {
+  @keyframes selected-card-out {
     to {
       opacity: 0;
-      transform: translateY(6px);
     }
   }
 
-  @keyframes state-content-in {
+  @keyframes selected-card-in {
     from {
-      opacity: 0;
-      transform: translateY(8px);
+      opacity: 0.85;
     }
     to {
       opacity: 1;
-      transform: translateY(0);
     }
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  ::view-transition-old(state-content),
-  ::view-transition-new(state-content) {
+  ::view-transition-old(selected-story-card),
+  ::view-transition-new(selected-story-card) {
     animation: none !important;
   }
 }
