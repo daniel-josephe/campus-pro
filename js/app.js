@@ -183,7 +183,13 @@ function findStoryCarousel(state, link) {
         child.tagName === "A" &&
         child.hasAttribute("data-state-target"),
     );
-    if (hasExpandedCard && hasLinkedCards) return node;
+    if (hasExpandedCard && hasLinkedCards) {
+      node.classList.add("story-carousel");
+      for (const card of children)
+        if (isStoryCard(card) && card.tagName !== "A")
+          card.classList.add("story-expanded-card");
+      return node;
+    }
   }
   return null;
 }
@@ -215,8 +221,8 @@ async function animateStoryCards(carousel) {
     card.animate(
       [{ opacity: 0 }, { opacity: 1 }],
       {
-        duration: 480,
-        easing: "ease-out",
+        duration: 620,
+        easing: "cubic-bezier(0.22, 1, 0.36, 1)",
         fill: "both",
       },
     ),
