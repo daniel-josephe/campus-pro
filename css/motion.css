@@ -173,7 +173,6 @@ body.error-page {
 
 /* Одинаковое скругление 22px для трёх девятиблочных сеток сайта. */
 #n1001-3079 > a,
-#n1001-681 > a,
 #n1001-1870 > a {
   border-radius: 22px !important;
   overflow: hidden !important;
@@ -182,15 +181,12 @@ body.error-page {
 
 #n1001-3079 > a > .clip,
 #n1001-3079 > a [style*="url(img/"],
-#n1001-681 > a > .clip,
-#n1001-681 > a [style*="url(img/"],
 #n1001-1870 > a > .clip,
 #n1001-1870 > a [style*="url(img/"] {
   border-radius: 22px !important;
 }
 
 #n1001-3079 > a > .clip,
-#n1001-681 > a > .clip,
 #n1001-1870 > a > .clip {
   overflow: hidden !important;
 }
