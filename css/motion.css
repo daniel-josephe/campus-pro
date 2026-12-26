@@ -108,3 +108,9 @@ body.error-page {
 #n1001-1449 i.b {
   border-color: #0b1b33 !important;
 }
+
+/* Первый блок профессий использует тот же синий hover-фон, что и остальные. */
+#n1044-2151,
+#n1044-2165 {
+  background: #2447d6 !important;
+}
