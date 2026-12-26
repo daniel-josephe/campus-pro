@@ -75,16 +75,14 @@ function toggle(f) {
       });
 }
 function leave(go) {
-  if (document.body.classList.contains("leaving")) return;
-  document.body.classList.add("leaving");
-  setTimeout(go, ms(280));
+  go();
 }
 addEventListener("pageshow", (e) => {
   document.body.classList.remove("leaving");
   if (e.persisted && !still)
     page.animate([{ opacity: 0 }, { opacity: 1 }], {
-      duration: 300,
-      easing: "ease-in-out",
+      duration: 160,
+      easing: "ease-out",
     });
 });
 let switching = false;
