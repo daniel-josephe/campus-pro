@@ -199,37 +199,40 @@ async function switchState(next) {
     switching = false;
   }
 }
-document.addEventListener("click", (e) => {
-  if (e.defaultPrevented || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+// Перехватываем переходы между новостями и историей на самом раннем
+// этапе всплытия. Обработчик не зависит от того, успел ли другой скрипт
+// вызвать preventDefault().
+window.addEventListener("click", (e) => {
+  if (e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
 
-  const target = e.target instanceof Element ? e.target : e.target.parentElement;
+  const target = e.target instanceof Element ? e.target : e.target?.parentElement;
   const link = target?.closest("a[href]");
+  if (!link || link.hasAttribute("download") || (link.target && link.target !== "_self")) return;
 
-  // Перехватываем внутренние ссылки на состояния этой же страницы
-  // на стадии capture, до обработчиков вложенных элементов.
-  if (link) {
-    const url = new URL(link.href, document.baseURI);
-    if (url.origin === location.origin && url.pathname.toLowerCase().endsWith(".html")) {
-      const file = url.pathname.split("/").pop();
-      const stateName = decodeURIComponent(file.slice(0, -5));
-      const next = Array.from(document.querySelectorAll(".state[data-state]"))
-        .find((state) => state.dataset.state === stateName);
-
-      if (next) {
-        e.preventDefault();
-        e.stopPropagation();
-        switchState(next);
-        return;
-      }
-    }
+  let url;
+  try {
+    url = new URL(link.href, document.baseURI);
+  } catch {
+    return;
   }
 
-  const t = target?.closest("[data-menu],[data-close],[data-back],.faq");
-  if (!t) return;
-  if (t.dataset.menu) openMenu(t.dataset.menu);
-  else if ("close" in t.dataset) close();
-  else if ("back" in t.dataset) leave(() => history.back());
-  else toggle(t);
+  if (url.origin !== location.origin || !url.pathname.toLowerCase().endsWith(".html")) return;
+
+  let stateName;
+  try {
+    stateName = decodeURIComponent(url.pathname.split("/").pop().slice(0, -5));
+  } catch {
+    return;
+  }
+
+  const next = Array.from(document.querySelectorAll(".state[data-state]"))
+    .find((state) => state.dataset.state.toLowerCase() === stateName.toLowerCase());
+
+  if (!next) return;
+
+  e.preventDefault();
+  e.stopImmediatePropagation();
+  switchState(next);
 }, true);
 addEventListener("keydown", (e) => {
   if (e.key === "Escape") close();
