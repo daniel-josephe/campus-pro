@@ -56,13 +56,24 @@ function preloadImage(url) {
   image.decoding = "async";
   image.fetchPriority = "high";
   const promise = new Promise((resolve) => {
-    if (image.complete) return resolve();
-    image.onload = () => resolve();
-    image.onerror = () => resolve();
+    image.onload = resolve;
+    image.onerror = resolve;
+    image.src = url;
+
+    // Проверяем complete только после присваивания src:
+    // до этого новая картинка тоже может считаться complete.
+    if (image.complete) resolve();
+  }).then(async () => {
+    // Ждём не только загрузку файла, но и декодирование изображения.
+    // Ошибка отдельной картинки не должна блокировать переключение.
+    if (image.naturalWidth > 0 && typeof image.decode === "function") {
+      try {
+        await image.decode();
+      } catch {}
+    }
   });
+
   preloadedCarouselImages.set(url, { image, promise });
-  image.src = url;
-  if (image.complete) return Promise.resolve();
   return promise;
 }
 
@@ -229,9 +240,9 @@ async function animateStoryCards(carousel) {
   const cards = Array.from(carousel.children).filter(isStoryCard);
   const animations = cards.map((card) =>
     card.animate(
-      [{ opacity: 0.88 }, { opacity: 1 }],
+      [{ opacity: 0 }, { opacity: 1 }],
       {
-        duration: 700,
+        duration: 650,
         easing: "cubic-bezier(0.16, 1, 0.3, 1)",
         fill: "both",
       },
@@ -259,10 +270,9 @@ async function switchState(next, sourceCard) {
   close();
 
   try {
-    await Promise.race([
-      preloadStateImages(targetTemplate),
-      new Promise((resolve) => setTimeout(resolve, 1200)),
-    ]);
+    // Не показываем карточки, пока все их изображения не загружены
+    // и не декодированы: иначе картинки появляются уже после карточек.
+    await preloadStateImages(targetTemplate);
 
     const targetCopy = targetTemplate.cloneNode(true);
     // Сохраняем текущий контейнер карусели и заменяем только его детей.
