@@ -97,3 +97,14 @@ body.error-page {
 body.error-page {
   min-height: 100vh;
 }
+
+/* Первый блок «Менеджер интернет-проектов»: обычное состояние вместо постоянно активного синего. */
+#n1001-1449 {
+  background: #fff !important;
+}
+#n1001-1449 .l span {
+  color: #0b1b33 !important;
+}
+#n1001-1449 i.b {
+  border-color: #0b1b33 !important;
+}
