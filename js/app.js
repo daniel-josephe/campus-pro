@@ -132,65 +132,7 @@ addEventListener("pageshow", (e) => {
 });
 let switching = false;
 
-// Новости и история: меняем только общий блок карусели, не всю страницу.
-function isCarouselBlock(el) {
-  const s = el.style;
-  return s.width === "1360px" && s.height === "520px" &&
-    s.left === "0px" && s.top === "79px";
-}
-function findCarouselBlock(root, link) {
-  if (link) {
-    for (let el = link; el && el !== root; el = el.parentElement) {
-      if (el.classList?.contains("n") && isCarouselBlock(el)) return el;
-    }
-    return null;
-  }
-  return Array.from(root.querySelectorAll(".n")).find(isCarouselBlock) || null;
-}
-function switchCarousel(current, next, link) {
-  if (switching) return true;
-  const currentBlock = findCarouselBlock(current, link);
-  const nextBlock = findCarouselBlock(next);
-  if (!currentBlock || !nextBlock || currentBlock === nextBlock) return false;
-
-  switching = true;
-  const incoming = nextBlock.cloneNode(true);
-  incoming.style.opacity = "0";
-  incoming.style.pointerEvents = "none";
-  // Клон должен находиться выше соседних секций, иначе они могут
-  // перекрыть его своим фоном во время переключения.
-  incoming.style.zIndex = "9999";
-  currentBlock.parentElement.insertBefore(incoming, currentBlock.nextSibling);
-
-  const duration = ms(220);
-  const outgoingAnimation = currentBlock.animate(
-    [{ opacity: 1 }, { opacity: 0 }],
-    { duration, easing: "ease-in-out", fill: "forwards" },
-  );
-  const incomingAnimation = incoming.animate(
-    [{ opacity: 0 }, { opacity: 1 }],
-    { duration, easing: "ease-in-out", fill: "forwards" },
-  );
-
-  Promise.all([outgoingAnimation.finished, incomingAnimation.finished]).then(() => {
-    currentBlock.remove();
-    incoming.style.removeProperty("opacity");
-    incoming.style.removeProperty("pointer-events");
-    incoming.style.removeProperty("z-index");
-    outgoingAnimation.cancel();
-    incomingAnimation.cancel();
-    switching = false;
-  }).catch(() => {
-    currentBlock.remove();
-    incoming.style.removeProperty("opacity");
-    incoming.style.removeProperty("pointer-events");
-    incoming.style.removeProperty("z-index");
-    outgoingAnimation.cancel();
-    incomingAnimation.cancel();
-    switching = false;
-  });
-  return true;
-}
+// Новости и история: переключаем состояние без перезагрузки документа.
 function switchState(next) {
   const cur = document.querySelector(".state:not([hidden])");
   close();
@@ -245,7 +187,7 @@ addEventListener("click", (e) => {
     if (next) {
       e.preventDefault();
       const current = document.querySelector(".state:not([hidden])");
-      if (!switchCarousel(current, next, t)) switchState(next);
+      switchState(next);
     }
   } else if (t.dataset.menu) openMenu(t.dataset.menu);
   else if ("close" in t.dataset) close();
