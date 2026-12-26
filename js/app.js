@@ -158,6 +158,13 @@ addEventListener("pageshow", (e) => {
 });
 let switching = false;
 
+// Заголовок раздела переносится как общий элемент: он не мигает при смене карточек.
+function findStoryHeading(state) {
+  return Array.from(state.querySelectorAll(".l")).find((el) =>
+    /^(Новости|История)$/.test(el.textContent.replace(/\\s+/g, " ").trim()),
+  ) || null;
+}
+
 // Новости и история: сначала загружаем изображения целевого состояния,
 // затем показываем его. Это исключает белые карточки во время переключения.
 async function switchState(next, sourceCard = null) {
@@ -185,6 +192,13 @@ async function switchState(next, sourceCard = null) {
     targetCarousel = targetCarousel.parentElement;
   }
 
+  const sourceHeading = findStoryHeading(cur);
+  const targetHeading = findStoryHeading(next);
+  const canKeepHeading =
+    sourceHeading &&
+    targetHeading &&
+    sourceHeading.textContent.trim() === targetHeading.textContent.trim();
+
   const canAnimateCard =
     !still &&
     typeof document.startViewTransition === "function" &&
@@ -207,6 +221,10 @@ async function switchState(next, sourceCard = null) {
       // Переносим визуально именно нажатую карточку в её раскрытое состояние.
       sourceCard.style.viewTransitionName = "selected-story-card";
       targetCard.style.viewTransitionName = "selected-story-card";
+      if (canKeepHeading) {
+        sourceHeading.style.viewTransitionName = "story-section-heading";
+        targetHeading.style.viewTransitionName = "story-section-heading";
+      }
 
       const transition = document.startViewTransition(commit);
       try {
@@ -216,6 +234,10 @@ async function switchState(next, sourceCard = null) {
       } finally {
         sourceCard.style.viewTransitionName = "";
         targetCard.style.viewTransitionName = "";
+        if (canKeepHeading) {
+          sourceHeading.style.viewTransitionName = "";
+          targetHeading.style.viewTransitionName = "";
+        }
       }
     } else {
       commit();
