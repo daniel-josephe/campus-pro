@@ -334,9 +334,26 @@ window.addEventListener("click", (e) => {
 
   if (!next) return;
 
+  const current = document.querySelector(".state:not([hidden])");
+  if (!current || current === next) return;
+
+  const sourceCarousel = findStoryCarousel(current, link);
+  const targetTemplate = storyCarouselTemplates.get(next);
+
   e.preventDefault();
   e.stopImmediatePropagation();
-  switchState(next, link);
+
+  if (sourceCarousel && targetTemplate) {
+    // Для новостей и истории меняем только содержимое карусели.
+    switchState(next, link);
+    return;
+  }
+
+  // На страницах с несколькими статическими состояниями, например
+  // в расписании, переключаем весь активный блок. Тогда меняются
+  // и диапазон дат, и соответствующее содержимое недели.
+  current.hidden = true;
+  next.hidden = false;
 }, true);
 
 // Остальные элементы управления страницы обрабатываются отдельно.
