@@ -93,27 +93,34 @@ function switchState(next) {
   switching = true;
 
   const y = scrollY;
-  next.hidden = false;
-  next.style.opacity = "0";
-  scrollTo({ top: y, behavior: "instant" });
-
-  const duration = ms(220);
+  const duration = ms(180);
   const out = cur.animate(
-    [{ opacity: 1, transform: "translateY(0)" }, { opacity: 0, transform: "translateY(-8px)" }],
+    [{ opacity: 1, transform: "translateY(0)" }, { opacity: 0, transform: "translateY(-6px)" }],
     { duration, easing: "ease-in-out", fill: "forwards" },
   );
-  const incoming = next.animate(
-    [{ opacity: 0, transform: "translateY(8px)" }, { opacity: 1, transform: "translateY(0)" }],
-    { duration, easing: "ease-out", fill: "forwards" },
-  );
 
-  Promise.all([out.finished, incoming.finished]).then(() => {
+  out.finished.then(() => {
     cur.hidden = true;
     out.cancel();
-    incoming.cancel();
-    next.style.removeProperty("opacity");
-    next.style.removeProperty("transform");
-    switching = false;
+
+    next.hidden = false;
+    next.style.opacity = "0";
+    next.style.transform = "translateY(6px)";
+    scrollTo({ top: y, behavior: "instant" });
+
+    const incoming = next.animate(
+      [{ opacity: 0, transform: "translateY(6px)" }, { opacity: 1, transform: "translateY(0)" }],
+      { duration, easing: "ease-out" },
+    );
+    incoming.finished.then(() => {
+      next.style.removeProperty("opacity");
+      next.style.removeProperty("transform");
+      switching = false;
+    }).catch(() => {
+      next.style.removeProperty("opacity");
+      next.style.removeProperty("transform");
+      switching = false;
+    });
   }).catch(() => {
     cur.hidden = true;
     next.hidden = false;
