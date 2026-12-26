@@ -199,34 +199,38 @@ async function switchState(next) {
     switching = false;
   }
 }
-addEventListener("click", (e) => {
+document.addEventListener("click", (e) => {
   if (e.defaultPrevented || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
-  const t = e.target.closest(
-    '[data-menu],[data-close],[data-back],.faq,a[href]',
-  );
-  if (!t) return;
 
-  if (t.matches("a[href]")) {
-    const href = t.getAttribute("href");
-    if (!href || /^(?:[a-z]+:)?\/\//i.test(href) || href.startsWith("mailto:") || href.startsWith("tel:")) return;
+  const target = e.target instanceof Element ? e.target : e.target.parentElement;
+  const link = target?.closest("a[href]");
 
-    const file = href.split(/[?#]/, 1)[0].split("/").pop();
-    if (!file || !file.endsWith(".html")) return;
+  // Перехватываем внутренние ссылки на состояния этой же страницы
+  // на стадии capture, до обработчиков вложенных элементов.
+  if (link) {
+    const url = new URL(link.href, document.baseURI);
+    if (url.origin === location.origin && url.pathname.toLowerCase().endsWith(".html")) {
+      const file = url.pathname.split("/").pop();
+      const stateName = decodeURIComponent(file.slice(0, -5));
+      const next = Array.from(document.querySelectorAll(".state[data-state]"))
+        .find((state) => state.dataset.state === stateName);
 
-    const stateName = decodeURIComponent(file.slice(0, -5));
-    const next = Array.from(document.querySelectorAll(".state[data-state]"))
-      .find((state) => state.dataset.state === stateName);
-
-    if (next) {
-      e.preventDefault();
-      const current = document.querySelector(".state:not([hidden])");
-      switchState(next);
+      if (next) {
+        e.preventDefault();
+        e.stopPropagation();
+        switchState(next);
+        return;
+      }
     }
-  } else if (t.dataset.menu) openMenu(t.dataset.menu);
+  }
+
+  const t = target?.closest("[data-menu],[data-close],[data-back],.faq");
+  if (!t) return;
+  if (t.dataset.menu) openMenu(t.dataset.menu);
   else if ("close" in t.dataset) close();
   else if ("back" in t.dataset) leave(() => history.back());
   else toggle(t);
-});
+}, true);
 addEventListener("keydown", (e) => {
   if (e.key === "Escape") close();
 });
