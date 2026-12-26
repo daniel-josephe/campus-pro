@@ -221,17 +221,17 @@ function captureStoryCardPositions(carousel) {
   return positions;
 }
 
-// Карточки проявляются одновременно. Начальная прозрачность задаётся
-// до вставки в DOM, поэтому браузер не успевает показать их до анимации.
+// Карточки мягко проявляются, но не исчезают полностью на первом кадре.
+// Это убирает эффект мигания при переключении состояний.
 async function animateStoryCards(carousel) {
   if (still) return;
 
   const cards = Array.from(carousel.children).filter(isStoryCard);
   const animations = cards.map((card) =>
     card.animate(
-      [{ opacity: 0 }, { opacity: 1 }],
+      [{ opacity: 0.88 }, { opacity: 1 }],
       {
-        duration: 620,
+        duration: 420,
         easing: "cubic-bezier(0.22, 1, 0.36, 1)",
         fill: "both",
       },
@@ -265,12 +265,6 @@ async function switchState(next, sourceCard) {
     ]);
 
     const targetCopy = targetTemplate.cloneNode(true);
-    // Скрываем новые карточки до вставки, чтобы исключить кадр с их
-    // полной непрозрачностью перед запуском fade-in.
-    for (const card of Array.from(targetCopy.children).filter(isStoryCard)) {
-      card.style.opacity = "0";
-    }
-
     // Сохраняем текущий контейнер карусели и заменяем только его детей.
     // Заголовки «Новости» / «История», шапка, подвал и остальные блоки
     // не удаляются, не скрываются и не создаются заново.
