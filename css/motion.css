@@ -168,15 +168,25 @@ body.error-page {
   z-index: 2;
 }
 
-/* Изображения внутри девяти карточек обрезаются по тем же скруглениям, что и сами карточки. */
-#n1001-3079 > a > .clip {
-  overflow: hidden;
-  border-radius: inherit;
-}
 
-
-/* Все девять карточек обрезают фоновые и вложенные изображения по собственному скруглению. */
 #n1001-3079 > a {
   overflow: hidden;
   border-radius: 22px;
+}
+
+
+/* Скругление карточек личного кабинета совпадает с девятиблочными hover-карточками сайта: 22px. */
+#n1001-3079 > a {
+  border-radius: 22px !important;
+  overflow: hidden !important;
+  clip-path: inset(0 round 22px);
+}
+
+#n1001-3079 > a > .clip,
+#n1001-3079 > a [style*="url(img/"] {
+  border-radius: 22px !important;
+}
+
+#n1001-3079 > a > .clip {
+  overflow: hidden !important;
 }
