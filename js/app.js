@@ -160,90 +160,137 @@ let switching = false;
 
 // Анимируем только карточки карусели. Остальная страница не участвует
 // в переходе и не получает общих снимков или эффектов затухания.
-function clearStoryCardAnimations(container) {
-  if (!container) return;
-  for (const card of container.querySelectorAll(".story-card-enter")) {
-    card.classList.remove("story-card-enter");
-    card.style.animationDelay = "";
-  }
-}
-
-function animateStoryCards(container) {
-  if (still || !container) return;
-
-  const cards = Array.from(container.children).filter(
-    (el) => el.classList?.contains("n") && el.classList.contains("clip"),
+// Карточки новостей и истории находятся в отдельной карусели.
+// Переключаем только её содержимое: заголовок и остальные блоки страницы
+// остаются теми же DOM-элементами и не мигают.
+function isStoryCard(el) {
+  return (
+    el?.classList?.contains("n") &&
+    el.classList.contains("clip") &&
+    (el.tagName === "A" || el.tagName === "DIV")
   );
-  if (!cards.length) return;
-
-  // Сбрасываем предыдущий запуск, чтобы повторное открытие анимировалось заново.
-  for (const card of cards) {
-    card.classList.remove("story-card-enter");
-    card.style.animationDelay = "";
-  }
-  void container.offsetWidth;
-
-  cards.forEach((card, index) => {
-    card.style.animationDelay = `${index * 55}ms`;
-    const cleanup = (event) => {
-      if (event.target !== card || event.animationName !== "story-card-appear") return;
-      card.removeEventListener("animationend", cleanup);
-      card.classList.remove("story-card-enter");
-      card.style.animationDelay = "";
-    };
-    card.addEventListener("animationend", cleanup);
-    card.classList.add("story-card-enter");
-  });
 }
 
-// Переключаем состояния без View Transition API: он создаёт снимки всего
-// документа и из-за этого мигают заголовки и остальные блоки.
-async function switchState(next) {
-  const cur = document.querySelector(".state:not([hidden])");
-  close();
-  if (!next || cur === next || switching) return;
-  switching = true;
-
-  const y = scrollY;
-  const targetLink = next.querySelector("a[data-state-target]");
-  let targetCarousel = targetLink?.parentElement || null;
-  let targetCard = null;
-
-  // Находим непосредственно контейнер карусели по широкой активной карточке.
-  while (targetCarousel && targetCarousel !== next) {
-    targetCard = Array.from(targetCarousel.children).find(
-      (el) =>
-        el.classList?.contains("n") &&
-        el.classList.contains("clip") &&
-        el.tagName !== "A",
+function findStoryCarousel(state, link) {
+  for (let node = link?.parentElement; node && node !== state; node = node.parentElement) {
+    const children = Array.from(node.children);
+    const hasExpandedCard = children.some(
+      (child) => isStoryCard(child) && child.tagName !== "A",
     );
-    if (targetCard) break;
-    targetCarousel = targetCarousel.parentElement;
+    const hasLinkedCards = children.some(
+      (child) =>
+        isStoryCard(child) &&
+        child.tagName === "A" &&
+        child.hasAttribute("data-state-target"),
+    );
+    if (hasExpandedCard && hasLinkedCards) return node;
   }
+  return null;
+}
+
+function storyCardKey(card) {
+  const label =
+    card.getAttribute("aria-label") || card.querySelector(".l")?.textContent || "";
+  return label.replace(/\\s+/g, " ").trim().toLocaleLowerCase("ru");
+}
+
+function captureStoryCardPositions(carousel) {
+  const positions = new Map();
+  for (const card of Array.from(carousel.children).filter(isStoryCard)) {
+    const key = storyCardKey(card);
+    if (!key) continue;
+    if (!positions.has(key)) positions.set(key, []);
+    positions.get(key).push(card.getBoundingClientRect());
+  }
+  return positions;
+}
+
+// FLIP-анимация: каждая карточка плавно переезжает из старой позиции
+// в новую, одновременно меняя размер. Остальные части страницы не затрагиваются.
+function animateStoryCards(carousel, previousPositions) {
+  const zoom = Math.max(0.01, Number.parseFloat(page.style.zoom) || 1);
+  const cards = Array.from(carousel.children).filter(isStoryCard);
+
+  for (const card of cards) {
+    const key = storyCardKey(card);
+    const oldRect = previousPositions.get(key)?.shift();
+    const newRect = card.getBoundingClientRect();
+
+    if (oldRect && newRect.width && newRect.height) {
+      const dx = (oldRect.left - newRect.left) / zoom;
+      const dy = (oldRect.top - newRect.top) / zoom;
+      const sx = oldRect.width / newRect.width;
+      const sy = oldRect.height / newRect.height;
+
+      const animation = card.animate(
+        [
+          {
+            transformOrigin: "top left",
+            transform: `translate(${dx}px, ${dy}px) scale(${sx}, ${sy})`,
+            opacity: 0.94,
+          },
+          {
+            transformOrigin: "top left",
+            transform: "translate(0px, 0px) scale(1, 1)",
+            opacity: 1,
+          },
+        ],
+        {
+          duration: 520,
+          easing: "cubic-bezier(0.22, 0.75, 0.25, 1)",
+        },
+      );
+      animation.addEventListener("finish", () => animation.cancel(), { once: true });
+    } else {
+      const animation = card.animate(
+        [
+          { opacity: 0, transform: "translateY(10px)" },
+          { opacity: 1, transform: "translateY(0)" },
+        ],
+        { duration: 420, easing: "ease-out" },
+      );
+      animation.addEventListener("finish", () => animation.cancel(), { once: true });
+    }
+  }
+}
+
+async function switchState(next, sourceCard) {
+  const current = document.querySelector(".state:not([hidden])");
+  if (!current || !next || !sourceCard || switching) return;
+
+  const sourceCarousel = findStoryCarousel(current, sourceCard);
+  const targetLink = next.querySelector("a[data-state-target]");
+  const targetCarousel = findStoryCarousel(next, targetLink);
+
+  // Не переключаем целую страницу, если структура неожиданно отличается.
+  // Это безопаснее, чем снова показывать/скрывать все разделы.
+  if (!sourceCarousel || !targetCarousel) {
+    console.error("Не удалось определить карусель для переключения карточки.");
+    return;
+  }
+
+  switching = true;
+  close();
 
   try {
     await Promise.race([
-      preloadStateImages(targetCarousel || next),
+      preloadStateImages(targetCarousel),
       new Promise((resolve) => setTimeout(resolve, 1200)),
     ]);
 
-    clearStoryCardAnimations(cur);
-    next.hidden = false;
-    cur.hidden = true;
-    scrollTo({ top: y, behavior: "instant" });
+    const previousPositions = captureStoryCardPositions(sourceCarousel);
+    const targetCopy = targetCarousel.cloneNode(true);
 
-    if (targetCarousel && targetCard) {
-      requestAnimationFrame(() => animateStoryCards(targetCarousel));
-    }
+    // Сохраняем текущий контейнер карусели и заменяем только его детей.
+    // Заголовки «Новости» / «История», шапка, подвал и остальные блоки
+    // не удаляются, не скрываются и не создаются заново.
+    sourceCarousel.replaceChildren(
+      ...Array.from(targetCopy.childNodes, (node) => node.cloneNode(true)),
+    );
+
+    requestAnimationFrame(() => animateStoryCards(sourceCarousel, previousPositions));
   } catch (error) {
-    console.error("Не удалось переключить состояние страницы:", error);
-    clearStoryCardAnimations(cur);
-    next.hidden = false;
-    cur.hidden = true;
-    scrollTo({ top: y, behavior: "instant" });
-    if (targetCarousel && targetCard) {
-      requestAnimationFrame(() => animateStoryCards(targetCarousel));
-    }
+    console.error("Не удалось переключить карточку:", error);
   } finally {
     switching = false;
   }
@@ -267,7 +314,7 @@ window.addEventListener("click", (e) => {
 
     e.preventDefault();
     e.stopImmediatePropagation();
-    if (next) switchState(next);
+    if (next) switchState(next, link);
     return;
   }
 
@@ -295,7 +342,7 @@ window.addEventListener("click", (e) => {
 
   e.preventDefault();
   e.stopImmediatePropagation();
-  switchState(next);
+  switchState(next, link);
 }, true);
 
 // Остальные элементы управления страницы обрабатываются отдельно.
