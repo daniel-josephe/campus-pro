@@ -136,3 +136,34 @@ body.error-page {
 .story-expanded-card > .n:last-child > .n:nth-child(2) .l {
   white-space: normal !important;
 }
+
+/* Личный кабинет: синий hover для всех девяти карточек сетки 3×3. */
+#n1001-3079 > a {
+  isolation: isolate;
+}
+
+#n1001-3079 > a::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: #2447d6;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.22s ease-in-out;
+  z-index: 1;
+}
+
+#n1001-3079 > a:hover::before,
+#n1001-3079 > a:focus-visible::before {
+  opacity: 1;
+}
+
+/* Изображения остаются под синим слоем, а подписи и стрелки — над ним. */
+#n1001-3079 > a > .clip {
+  z-index: 0;
+}
+
+#n1001-3079 > a > .n:not(.clip) {
+  z-index: 2;
+}
