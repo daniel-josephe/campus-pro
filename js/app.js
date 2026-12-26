@@ -231,8 +231,8 @@ async function animateStoryCards(carousel) {
     card.animate(
       [{ opacity: 0.88 }, { opacity: 1 }],
       {
-        duration: 420,
-        easing: "cubic-bezier(0.22, 1, 0.36, 1)",
+        duration: 520,
+        easing: "cubic-bezier(0.2, 0.7, 0.2, 1)",
         fill: "both",
       },
     ),
