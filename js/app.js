@@ -15,10 +15,11 @@ function toggle(f){const on=f.classList.toggle('on');f.setAttribute('aria-expand
   for(const s of e.parentElement.children)if(s!==e&&s.classList.contains('n')&&top_(s)>=bottom-1)move(s,'top',top_(s)+d);
   if(e===f)move(f,'height',+(on?f.dataset.oh:f.dataset.h));
   move(e.parentElement,'height',h_(e.parentElement)+d)}
- /* the expand icon turns into its new shape */
  for(const l of f.querySelectorAll((on?'.open':'.shut')+' .l'))if(/^[+−–×✕▾▴⌄]$/.test(l.textContent.trim())&&!still)l.animate([{rotate:on?'-90deg':'90deg'},{rotate:'0deg'}],{duration:250,easing:'ease-in-out'})}
-function leave(go){if(document.body.classList.contains('leaving'))return;document.body.classList.add('leaving');setTimeout(go,ms(280))}
-addEventListener('pageshow',e=>{document.body.classList.remove('leaving');if(e.persisted&&!still)page.animate([{opacity:0},{opacity:1}],{duration:300,easing:'ease-in-out'})});
+/* Cross-page navigation is immediate. The old 280 ms fade-out delayed every click
+   before the browser even started loading the destination document. */
+function leave(go){go()}
+addEventListener('pageshow',e=>{if(e.persisted&&!still)page.animate([{opacity:0},{opacity:1}],{duration:160,easing:'ease-out'})});
 let switching=false;
 function switchState(next){const cur=document.querySelector('.state:not([hidden])');close();if(cur===next||switching)return;switching=true;
  const out=cur.animate([{opacity:1},{opacity:0}],{duration:ms(120),easing:'ease-in-out',fill:'forwards'});
