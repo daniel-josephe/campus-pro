@@ -1,7 +1,7 @@
 @font-face {
   font-family: Onest;
   font-weight: 100 900;
-  font-display: block;
+  font-display: swap;
   src: url(../fonts/onest.ttf) format("truetype");
 }
 @font-face {
