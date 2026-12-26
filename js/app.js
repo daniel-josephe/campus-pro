@@ -160,18 +160,34 @@ let switching = false;
 
 // Новости и история: сначала загружаем изображения целевого состояния,
 // затем показываем его. Это исключает белые карточки во время переключения.
-async function switchState(next) {
+async function switchState(next, sourceCard = null) {
   const cur = document.querySelector(".state:not([hidden])");
   close();
   if (!next || cur === next || switching) return;
   switching = true;
 
   const y = scrollY;
-  const nextContent = next.firstElementChild?.children[1];
+  const targetLink = next.querySelector("a[data-state-target]");
+  const targetCarousel = targetLink?.parentElement;
+  const targetCard = targetCarousel
+    ? Array.from(targetCarousel.children).find(
+        (el) =>
+          el !== targetLink &&
+          el.classList?.contains("n") &&
+          el.classList.contains("clip") &&
+          el.tagName !== "A",
+      )
+    : null;
+
+  const canAnimateCard =
+    !still &&
+    typeof document.startViewTransition === "function" &&
+    sourceCard?.matches("a.n.clip") &&
+    targetCard;
 
   try {
     await Promise.race([
-      preloadStateImages(nextContent || next),
+      preloadStateImages(targetCarousel || next.firstElementChild?.children[1] || next),
       new Promise((resolve) => setTimeout(resolve, 1200)),
     ]);
 
@@ -181,14 +197,19 @@ async function switchState(next) {
       scrollTo({ top: y, behavior: "instant" });
     };
 
-    // Переход выполняется только для центрального контента страницы.
-    // Шапка и подвал остаются на месте, документ не перезагружается.
-    if (!still && typeof document.startViewTransition === "function") {
+    if (canAnimateCard) {
+      // Переносим визуально именно нажатую карточку в её раскрытое состояние.
+      sourceCard.style.viewTransitionName = "selected-story-card";
+      targetCard.style.viewTransitionName = "selected-story-card";
+
       const transition = document.startViewTransition(commit);
       try {
         await transition.finished;
       } catch {
         commit();
+      } finally {
+        sourceCard.style.viewTransitionName = "";
+        targetCard.style.viewTransitionName = "";
       }
     } else {
       commit();
@@ -220,7 +241,7 @@ window.addEventListener("click", (e) => {
 
     e.preventDefault();
     e.stopImmediatePropagation();
-    if (next) switchState(next);
+    if (next) switchState(next, link);
     return;
   }
 
@@ -248,7 +269,7 @@ window.addEventListener("click", (e) => {
 
   e.preventDefault();
   e.stopImmediatePropagation();
-  switchState(next);
+  switchState(next, link);
 }, true);
 
 // Остальные элементы управления страницы обрабатываются отдельно.
