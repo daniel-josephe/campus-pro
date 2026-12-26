@@ -211,7 +211,6 @@ async function animateStoryCards(carousel, previousPositions) {
   if (still) return;
 
   const zoom = Math.max(0.01, Number.parseFloat(page.style.zoom) || 1);
-  const parentRect = carousel.getBoundingClientRect();
   const cards = Array.from(carousel.children).filter(isStoryCard);
   const animations = [];
 
@@ -221,40 +220,45 @@ async function animateStoryCards(carousel, previousPositions) {
     const newRect = card.getBoundingClientRect();
 
     if (oldRect && newRect.width && newRect.height) {
-      // Анимируем геометрию самой карточки, а не scale всей карточки.
-      // Благодаря этому текст и описание сохраняют исходный размер
-      // и не сжимаются вместе с узкой карточкой.
-      const from = {
-        left: (oldRect.left - parentRect.left) / zoom,
-        top: (oldRect.top - parentRect.top) / zoom,
-        width: oldRect.width / zoom,
-        height: oldRect.height / zoom,
-      };
-      const to = {
-        left: (newRect.left - parentRect.left) / zoom,
-        top: (newRect.top - parentRect.top) / zoom,
-        width: newRect.width / zoom,
-        height: newRect.height / zoom,
-      };
+      const dx = (oldRect.left - newRect.left) / zoom;
+      const dy = (oldRect.top - newRect.top) / zoom;
+      const sx = oldRect.width / newRect.width;
+      const sy = oldRect.height / newRect.height;
 
-      animations.push(
-        card.animate([from, to], {
+      const animation = card.animate(
+        [
+          {
+            transformOrigin: "top left",
+            transform: `translate(${dx}px, ${dy}px) scale(${sx}, ${sy})`,
+            opacity: 0.94,
+          },
+          {
+            transformOrigin: "top left",
+            transform: "translate(0px, 0px) scale(1, 1)",
+            opacity: 1,
+          },
+        ],
+        {
           duration: 520,
           easing: "cubic-bezier(0.22, 0.75, 0.25, 1)",
-        }),
+        },
       );
+      animations.push(animation);
     } else {
-      animations.push(
-        card.animate(
-          [{ opacity: 0, clipPath: "inset(0 0 0 0)" }, { opacity: 1, clipPath: "inset(0 0 0 0)" }],
-          { duration: 420, easing: "ease-out" },
-        ),
+      const animation = card.animate(
+        [
+          { opacity: 0, transform: "translateY(10px)" },
+          { opacity: 1, transform: "translateY(0)" },
+        ],
+        { duration: 420, easing: "ease-out" },
       );
+      animations.push(animation);
     }
   }
 
   await Promise.all(animations.map((animation) => animation.finished.catch(() => {})));
 }
+
 async function switchState(next, sourceCard) {
   const current = document.querySelector(".state:not([hidden])");
   if (!current || !next || !sourceCard || switching) return;
