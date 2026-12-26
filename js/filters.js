@@ -198,7 +198,7 @@
     c.classList.toggle("sel", v);
     c.setAttribute("aria-pressed", v);
     const w = word(c).replace("✕", "").trim();
-    if (groups.level.includes(w) || w === "Заочная") {
+    if (c !== more) {
       const s = q(".l span", c).at(-1);
       s.textContent = w + (v ? " ✕" : "");
       c.style.width = initW.get(c) + (v ? 24 : 0) + "px";
