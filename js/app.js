@@ -168,16 +168,22 @@ async function switchState(next, sourceCard = null) {
 
   const y = scrollY;
   const targetLink = next.querySelector("a[data-state-target]");
-  const targetCarousel = targetLink?.parentElement;
-  const targetCard = targetCarousel
-    ? Array.from(targetCarousel.children).find(
-        (el) =>
-          el !== targetLink &&
-          el.classList?.contains("n") &&
-          el.classList.contains("clip") &&
-          el.tagName !== "A",
-      )
-    : null;
+  let targetCarousel = targetLink?.parentElement || null;
+  let targetCard = null;
+
+  // Ищем общий контейнер карусели: активная карточка в нём является
+  // соседним элементом, а ссылки могут быть вложены в дополнительные div.
+  while (targetCarousel && targetCarousel !== next) {
+    targetCard = Array.from(targetCarousel.children).find(
+      (el) =>
+        el !== targetLink &&
+        el.classList?.contains("n") &&
+        el.classList.contains("clip") &&
+        el.tagName !== "A",
+    );
+    if (targetCard) break;
+    targetCarousel = targetCarousel.parentElement;
+  }
 
   const canAnimateCard =
     !still &&
