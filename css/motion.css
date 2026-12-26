@@ -173,3 +173,10 @@ body.error-page {
   overflow: hidden;
   border-radius: inherit;
 }
+
+
+/* Все девять карточек обрезают фоновые и вложенные изображения по собственному скруглению. */
+#n1001-3079 > a {
+  overflow: hidden;
+  border-radius: 22px;
+}
