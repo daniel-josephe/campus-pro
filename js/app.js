@@ -232,22 +232,16 @@ function captureStoryCardPositions(carousel) {
   return positions;
 }
 
-// Карточки плавно проявляются по очереди без увеличения масштаба.
-// Небольшое смещение и постепенное появление делают переход заметнее,
-// не затрагивая заголовки и остальные блоки страницы.
+// Карточки плавно появляются без смещения и изменения масштаба.
 async function animateStoryCards(carousel) {
   if (still) return;
 
   const cards = Array.from(carousel.children).filter(isStoryCard);
-  const animations = cards.map((card, index) =>
+  const animations = cards.map((card) =>
     card.animate(
-      [
-        { opacity: 0.12, translate: "0 14px" },
-        { opacity: 1, translate: "0 0" },
-      ],
+      [{ opacity: 0 }, { opacity: 1 }],
       {
-        duration: 900,
-        delay: index * 110,
+        duration: 750,
         easing: "cubic-bezier(0.22, 1, 0.36, 1)",
         fill: "both",
       },
