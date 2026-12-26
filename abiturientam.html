@@ -23,14 +23,13 @@
       #admission-contact-form .admission-textarea::placeholder {
         color: rgba(68, 80, 106, 0.65);
       }
-      /* Подсвечиваем внешнюю рамку поля, а не рисуем вторую рамку внутри него. */
-      #n1001-838:has(.admission-input:focus),
-      #n1001-843:has(.admission-input:focus),
-      #n1001-848:has(.admission-input:focus),
-      #n1001-852:has(.admission-textarea:focus) {
-        outline: 2px solid rgba(36, 71, 214, 0.65);
-        outline-offset: 2px;
-        border-radius: 12px;
+      /* При фокусе меняем цвет существующей рамки, не добавляя вторую. */
+      #n1001-838:has(.admission-input:focus) > .b,
+      #n1001-843:has(.admission-input:focus) > .b,
+      #n1001-848:has(.admission-input:focus) > .b,
+      #n1001-852:has(.admission-textarea:focus) > .b {
+        border-color: rgba(36, 71, 214, 0.85) !important;
+        border-width: 2px !important;
       }
       #admission-contact-form .admission-checkbox {
         position: absolute; left: 4px; top: 2.5px; width: 20px;
