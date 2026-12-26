@@ -1,22 +1,94 @@
-html{overflow-y:scroll;background:#f3f5f9}
-#page{width:1440px}
-.foot{clip-path:inset(0 -100vmax)}
-#page{animation:fade .3s ease-in-out both}
-@keyframes fade{from{opacity:0}}
-body.leaving #page,body.leaving #menu{opacity:0;transition:opacity .28s ease-in-out}
-#menu{transition:opacity .25s ease-in-out}
-#menu.off{opacity:0}
-#menu>.n{transition:opacity .15s ease-in-out,translate .15s ease-in-out}
-#menu.off>.n,#menu>.n.swap{opacity:0;translate:0 -10px}
-.hv>.alt{opacity:0;transition:opacity .18s ease-in-out,visibility .18s}
-.hv:hover>.alt{opacity:1}
-.nine>a{transition:background-color .18s ease-in-out}
-.nine>a>.n{transition:opacity .18s ease-in-out}
-.nine>a:hover>[id]:first-child:not(:nth-last-child(2)){visibility:visible;opacity:0}
-.faq{overflow:hidden}
-.faq>.shut,.faq>.open{display:block;transition:opacity .25s ease-in-out,visibility .25s}
-.faq>.open,.faq.on>.shut{opacity:0;visibility:hidden}
-.faq.on>.open{opacity:1;visibility:visible}
-.moving{transition:top .25s ease-in-out,height .25s ease-in-out}
-#n1030-201>.n{transition:left .25s ease-in-out,top .25s ease-in-out}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+html {
+  overflow-y: scroll;
+  background: #f3f5f9;
+}
+#page {
+  width: 1440px;
+}
+.foot {
+  clip-path: inset(0 -100vmax);
+}
+#page {
+  animation: fade 0.3s ease-in-out both;
+}
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+body.leaving #page,
+body.leaving #menu {
+  opacity: 0;
+  transition: opacity 0.28s ease-in-out;
+}
+#menu {
+  transition: opacity 0.25s ease-in-out;
+}
+#menu.off {
+  opacity: 0;
+}
+#menu > .n {
+  transition:
+    opacity 0.15s ease-in-out,
+    translate 0.15s ease-in-out;
+}
+#menu.off > .n,
+#menu > .n.swap {
+  opacity: 0;
+  translate: 0 -10px;
+}
+.hv > .alt {
+  opacity: 0;
+  transition:
+    opacity 0.18s ease-in-out,
+    visibility 0.18s;
+}
+.hv:hover > .alt {
+  opacity: 1;
+}
+.nine > a {
+  transition: background-color 0.18s ease-in-out;
+}
+.nine > a > .n {
+  transition: opacity 0.18s ease-in-out;
+}
+.nine > a:hover > [id]:first-child:not(:nth-last-child(2)) {
+  visibility: visible;
+  opacity: 0;
+}
+.faq {
+  overflow: hidden;
+}
+.faq > .shut,
+.faq > .open {
+  display: block;
+  transition:
+    opacity 0.25s ease-in-out,
+    visibility 0.25s;
+}
+.faq > .open,
+.faq.on > .shut {
+  opacity: 0;
+  visibility: hidden;
+}
+.faq.on > .open {
+  opacity: 1;
+  visibility: visible;
+}
+.moving {
+  transition:
+    top 0.25s ease-in-out,
+    height 0.25s ease-in-out;
+}
+#n1030-201 > .n {
+  transition:
+    left 0.25s ease-in-out,
+    top 0.25s ease-in-out;
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
