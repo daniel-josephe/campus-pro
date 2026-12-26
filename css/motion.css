@@ -9,17 +9,12 @@ html {
   clip-path: inset(0 -100vmax);
 }
 #page {
-  animation: fade 0.3s ease-in-out both;
+  animation: fade 0.14s ease-out both;
 }
 @keyframes fade {
   from {
     opacity: 0;
   }
-}
-body.leaving #page,
-body.leaving #menu {
-  opacity: 0;
-  transition: opacity 0.28s ease-in-out;
 }
 #menu {
   transition: opacity 0.25s ease-in-out;
@@ -91,4 +86,14 @@ body.leaving #menu {
     transition: none !important;
     scroll-behavior: auto !important;
   }
+}
+
+
+/* 404 page viewport background */
+html:has(body.error-page),
+body.error-page {
+  background: #172e8b !important;
+}
+body.error-page {
+  min-height: 100vh;
 }
