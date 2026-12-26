@@ -194,6 +194,16 @@ function findStoryCarousel(state, link) {
   return null;
 }
 
+// Сохраняем исходную разметку каждой карусели до первого переключения.
+// Иначе переход обратно к исходному состоянию будет копировать уже изменённую
+// активную карусель вместо её первоначального содержимого.
+const storyCarouselTemplates = new WeakMap();
+for (const state of document.querySelectorAll(".state[data-state]")) {
+  const firstLink = state.querySelector("a[data-state-target]");
+  const carousel = findStoryCarousel(state, firstLink);
+  if (carousel) storyCarouselTemplates.set(state, carousel.cloneNode(true));
+}
+
 function storyCardKey(card) {
   const label =
     card.getAttribute("aria-label") || card.querySelector(".l")?.textContent || "";
@@ -236,12 +246,11 @@ async function switchState(next, sourceCard) {
   if (!current || !next || !sourceCard || switching) return;
 
   const sourceCarousel = findStoryCarousel(current, sourceCard);
-  const targetLink = next.querySelector("a[data-state-target]");
-  const targetCarousel = findStoryCarousel(next, targetLink);
+  const targetTemplate = storyCarouselTemplates.get(next);
 
-  // Не переключаем целую страницу, если структура неожиданно отличается.
-  // Это безопаснее, чем снова показывать/скрывать все разделы.
-  if (!sourceCarousel || !targetCarousel) {
+  // Берём неизменённый исходный шаблон. Это также корректно обрабатывает
+  // переход обратно к состоянию, которое сейчас отображается на странице.
+  if (!sourceCarousel || !targetTemplate) {
     console.error("Не удалось определить карусель для переключения карточки.");
     return;
   }
@@ -251,11 +260,11 @@ async function switchState(next, sourceCard) {
 
   try {
     await Promise.race([
-      preloadStateImages(targetCarousel),
+      preloadStateImages(targetTemplate),
       new Promise((resolve) => setTimeout(resolve, 1200)),
     ]);
 
-    const targetCopy = targetCarousel.cloneNode(true);
+    const targetCopy = targetTemplate.cloneNode(true);
     // Скрываем новые карточки до вставки, чтобы исключить кадр с их
     // полной непрозрачностью перед запуском fade-in.
     for (const card of Array.from(targetCopy.children).filter(isStoryCard)) {
