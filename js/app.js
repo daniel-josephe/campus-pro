@@ -86,6 +86,60 @@ addEventListener("pageshow", (e) => {
     });
 });
 let switching = false;
+
+// Новости и история: меняем только общий блок карусели, не всю страницу.
+function isCarouselBlock(el) {
+  const s = el.style;
+  return s.width === "1360px" && s.height === "520px" &&
+    s.left === "0px" && s.top === "79px";
+}
+function findCarouselBlock(root, link) {
+  if (link) {
+    for (let el = link; el && el !== root; el = el.parentElement) {
+      if (el.classList?.contains("n") && isCarouselBlock(el)) return el;
+    }
+    return null;
+  }
+  return Array.from(root.querySelectorAll(".n")).find(isCarouselBlock) || null;
+}
+function switchCarousel(current, next, link) {
+  const currentBlock = findCarouselBlock(current, link);
+  const nextBlock = findCarouselBlock(next);
+  if (!currentBlock || !nextBlock || currentBlock === nextBlock || switching) return false;
+
+  switching = true;
+  const incoming = nextBlock.cloneNode(true);
+  incoming.style.opacity = "0";
+  incoming.style.pointerEvents = "none";
+  currentBlock.parentElement.insertBefore(incoming, currentBlock.nextSibling);
+
+  const duration = ms(220);
+  const outgoingAnimation = currentBlock.animate(
+    [{ opacity: 1 }, { opacity: 0 }],
+    { duration, easing: "ease-in-out", fill: "forwards" },
+  );
+  const incomingAnimation = incoming.animate(
+    [{ opacity: 0 }, { opacity: 1 }],
+    { duration, easing: "ease-in-out", fill: "forwards" },
+  );
+
+  Promise.all([outgoingAnimation.finished, incomingAnimation.finished]).then(() => {
+    currentBlock.remove();
+    incoming.style.removeProperty("opacity");
+    incoming.style.removeProperty("pointer-events");
+    outgoingAnimation.cancel();
+    incomingAnimation.cancel();
+    switching = false;
+  }).catch(() => {
+    currentBlock.remove();
+    incoming.style.removeProperty("opacity");
+    incoming.style.removeProperty("pointer-events");
+    outgoingAnimation.cancel();
+    incomingAnimation.cancel();
+    switching = false;
+  });
+  return true;
+}
 function switchState(next) {
   const cur = document.querySelector(".state:not([hidden])");
   close();
@@ -94,9 +148,6 @@ function switchState(next) {
 
   const y = scrollY;
   const duration = ms(220);
-
-  // Показываем новое состояние до скрытия текущего: оба слоя перекрываются,
-  // поэтому между ними не возникает белого кадра.
   next.hidden = false;
   scrollTo({ top: y, behavior: "instant" });
 
@@ -142,7 +193,8 @@ addEventListener("click", (e) => {
 
     if (next) {
       e.preventDefault();
-      switchState(next);
+      const current = document.querySelector(".state:not([hidden])");
+      if (!switchCarousel(current, next, t)) switchState(next);
     }
   } else if (t.dataset.menu) openMenu(t.dataset.menu);
   else if ("close" in t.dataset) close();
