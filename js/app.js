@@ -167,30 +167,32 @@ async function switchState(next) {
   switching = true;
 
   const y = scrollY;
-  const duration = ms(220);
+  const nextContent = next.firstElementChild?.children[1];
 
   try {
     await Promise.race([
-      preloadStateImages(next),
-      new Promise((resolve) => setTimeout(resolve, 5000)),
+      preloadStateImages(nextContent || next),
+      new Promise((resolve) => setTimeout(resolve, 1200)),
     ]);
 
-    next.hidden = false;
-    scrollTo({ top: y, behavior: "instant" });
+    const commit = () => {
+      next.hidden = false;
+      cur.hidden = true;
+      scrollTo({ top: y, behavior: "instant" });
+    };
 
-    const out = cur.animate(
-      [{ opacity: 1 }, { opacity: 0 }],
-      { duration, easing: "ease-in-out", fill: "forwards" },
-    );
-    const incoming = next.animate(
-      [{ opacity: 0 }, { opacity: 1 }],
-      { duration, easing: "ease-in-out", fill: "both" },
-    );
-
-    await Promise.allSettled([out.finished, incoming.finished]);
-    cur.hidden = true;
-    out.cancel();
-    incoming.cancel();
+    // Переход выполняется только для центрального контента страницы.
+    // Шапка и подвал остаются на месте, документ не перезагружается.
+    if (!still && typeof document.startViewTransition === "function") {
+      const transition = document.startViewTransition(commit);
+      try {
+        await transition.finished;
+      } catch {
+        commit();
+      }
+    } else {
+      commit();
+    }
   } catch (error) {
     console.error("Не удалось переключить состояние страницы:", error);
     next.hidden = false;
