@@ -16,7 +16,7 @@ fit();
 
 // Предзагрузка фоновых изображений новостей и истории.
 const preloadedCarouselImages = new Map();
-const imageUrlPattern = /url\\(\\s*(['"]?)(.*?)\\1\\s*\\)/gi;
+const imageUrlPattern = /url\(\s*(['"]?)(.*?)\1\s*\)/gi;
 
 function collectStateImageUrls(state) {
   const urls = new Set();
