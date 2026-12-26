@@ -167,3 +167,9 @@ body.error-page {
 #n1001-3079 > a > .n:not(.clip) {
   z-index: 2;
 }
+
+/* Изображения внутри девяти карточек обрезаются по тем же скруглениям, что и сами карточки. */
+#n1001-3079 > a > .clip {
+  overflow: hidden;
+  border-radius: inherit;
+}
