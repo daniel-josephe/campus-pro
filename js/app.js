@@ -13,6 +13,54 @@ const fit = () => {
 };
 addEventListener("resize", fit);
 fit();
+
+// Заранее загружаем изображения всех вариантов новостей/истории,
+// чтобы при переключении браузеру не приходилось ждать сетевой ответ.
+const preloadedCarouselImages = new Map();
+
+function preloadCarouselImages() {
+  const imageUrls = new Set();
+  const urlPattern = /url\\(\\s*["']?([^)"']+)["']?\\s*\\)/gi;
+
+  for (const state of document.querySelectorAll(".state")) {
+    const carousel = Array.from(state.querySelectorAll(".n")).find((el) => {
+      const s = el.style;
+      return s.width === "1360px" && s.height === "520px" &&
+        s.left === "0px" && s.top === "79px";
+    });
+    if (!carousel) continue;
+
+    const elements = [carousel, ...carousel.querySelectorAll("*")];
+    for (const el of elements) {
+      if (el instanceof HTMLImageElement && el.src) imageUrls.add(el.src);
+      const style = el.getAttribute("style") || "";
+      for (const match of style.matchAll(urlPattern)) {
+        const raw = match[1].trim();
+        if (!raw || raw.startsWith("data:") || raw.startsWith("blob:")) continue;
+        try {
+          imageUrls.add(new URL(raw, document.baseURI).href);
+        } catch {}
+      }
+    }
+  }
+
+  for (const url of imageUrls) {
+    if (preloadedCarouselImages.has(url)) continue;
+    const image = new Image();
+    image.decoding = "async";
+    image.fetchPriority = "low";
+    image.src = url;
+    preloadedCarouselImages.set(url, image);
+  }
+}
+
+const scheduleImagePreload = () => preloadCarouselImages();
+if ("requestIdleCallback" in window) {
+  requestIdleCallback(scheduleImagePreload, { timeout: 1500 });
+} else {
+  setTimeout(scheduleImagePreload, 300);
+}
+
 let timer;
 function openMenu(name) {
   clearTimeout(timer);
