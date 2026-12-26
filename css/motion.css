@@ -19,3 +19,7 @@ html{overflow-y:scroll;background:#f3f5f9}
 .moving{transition:top .25s ease-in-out,height .25s ease-in-out}
 #n1030-201>.n{transition:left .25s ease-in-out,top .25s ease-in-out}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* 404: paint the viewport gutters with the page's dark-blue background. */
+html:has(body.error-page),body.error-page{background:#2447d6!important;}
+body.error-page{min-height:100vh;}
