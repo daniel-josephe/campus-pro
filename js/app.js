@@ -161,7 +161,7 @@ let switching = false;
 // Заголовок раздела переносится как общий элемент: он не мигает при смене карточек.
 function findStoryHeading(state) {
   return Array.from(state.querySelectorAll(".l")).find((el) =>
-    /^(Новости|История)$/.test(el.textContent.replace(/\\s+/g, " ").trim()),
+    /^(Новости|История)$/.test(el.textContent.replace(/\s+/g, " ").trim()),
   ) || null;
 }
 
