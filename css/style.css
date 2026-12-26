@@ -130,6 +130,12 @@ button.n,
   position: absolute;
   white-space: pre;
 }
+/* Исправление пробелов в текстовых блоках страницы абитуриентам. */
+.faq .l,
+#n1001-780 .l,
+#n1001-835 .l {
+  white-space: normal;
+}
 .b {
   position: absolute;
   inset: 0;
