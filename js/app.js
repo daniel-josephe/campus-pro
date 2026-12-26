@@ -232,18 +232,23 @@ function captureStoryCardPositions(carousel) {
   return positions;
 }
 
-// Карточки мягко проявляются, но не исчезают полностью на первом кадре.
-// Это убирает эффект мигания при переключении состояний.
+// Карточки плавно проявляются по очереди без увеличения масштаба.
+// Небольшое смещение и постепенное появление делают переход заметнее,
+// не затрагивая заголовки и остальные блоки страницы.
 async function animateStoryCards(carousel) {
   if (still) return;
 
   const cards = Array.from(carousel.children).filter(isStoryCard);
-  const animations = cards.map((card) =>
+  const animations = cards.map((card, index) =>
     card.animate(
-      [{ opacity: 0 }, { opacity: 1 }],
+      [
+        { opacity: 0.12, translate: "0 14px" },
+        { opacity: 1, translate: "0 0" },
+      ],
       {
-        duration: 650,
-        easing: "cubic-bezier(0.16, 1, 0.3, 1)",
+        duration: 900,
+        delay: index * 110,
+        easing: "cubic-bezier(0.22, 1, 0.36, 1)",
         fill: "both",
       },
     ),
