@@ -1,9 +1,8 @@
 html{overflow-y:scroll;background:#f3f5f9}
 #page{width:1440px}
 .foot{clip-path:inset(0 -100vmax)}
-#page{animation:fade .3s ease-in-out both}
+#page{animation:fade .14s ease-out both}
 @keyframes fade{from{opacity:0}}
-body.leaving #page,body.leaving #menu{opacity:0;transition:opacity .28s ease-in-out}
 #menu{transition:opacity .25s ease-in-out}
 #menu.off{opacity:0}
 #menu>.n{transition:opacity .15s ease-in-out,translate .15s ease-in-out}
