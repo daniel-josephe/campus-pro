@@ -205,17 +205,17 @@ function captureStoryCardPositions(carousel) {
   return positions;
 }
 
-// Карточки только плавно проявляются: без scale, перемещения и изменения размеров.
+// Карточки проявляются одновременно. Начальная прозрачность задаётся
+// до вставки в DOM, поэтому браузер не успевает показать их до анимации.
 async function animateStoryCards(carousel) {
   if (still) return;
 
   const cards = Array.from(carousel.children).filter(isStoryCard);
-  const animations = cards.map((card, index) =>
+  const animations = cards.map((card) =>
     card.animate(
       [{ opacity: 0 }, { opacity: 1 }],
       {
-        duration: 420,
-        delay: index * 35,
+        duration: 480,
         easing: "ease-out",
         fill: "both",
       },
@@ -250,6 +250,11 @@ async function switchState(next, sourceCard) {
     ]);
 
     const targetCopy = targetCarousel.cloneNode(true);
+    // Скрываем новые карточки до вставки, чтобы исключить кадр с их
+    // полной непрозрачностью перед запуском fade-in.
+    for (const card of Array.from(targetCopy.children).filter(isStoryCard)) {
+      card.style.opacity = "0";
+    }
 
     // Сохраняем текущий контейнер карусели и заменяем только его детей.
     // Заголовки «Новости» / «История», шапка, подвал и остальные блоки
@@ -258,7 +263,6 @@ async function switchState(next, sourceCard) {
       ...Array.from(targetCopy.childNodes, (node) => node.cloneNode(true)),
     );
 
-    await new Promise((resolve) => requestAnimationFrame(resolve));
     await animateStoryCards(sourceCarousel);
   } catch (error) {
     console.error("Не удалось переключить карточку:", error);
