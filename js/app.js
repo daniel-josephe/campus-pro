@@ -209,6 +209,20 @@ window.addEventListener("click", (e) => {
   const link = target?.closest("a[href]");
   if (!link || link.hasAttribute("download") || (link.target && link.target !== "_self")) return;
 
+  // Карточки новостей и истории используют ссылки на состояние
+  // внутри текущего документа, а не на отдельные HTML-файлы.
+  const stateTarget = link.dataset.stateTarget;
+  if (stateTarget) {
+    const next = Array.from(document.querySelectorAll(".state[data-state]"))
+      .find((state) => state.dataset.state.toLowerCase() === stateTarget.toLowerCase());
+
+    e.preventDefault();
+    e.stopImmediatePropagation();
+    if (next) switchState(next);
+    return;
+  }
+
+  // Совместимость с существующими внутренними ссылками на состояния.
   let url;
   try {
     url = new URL(link.href, document.baseURI);
