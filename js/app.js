@@ -207,9 +207,12 @@ function captureStoryCardPositions(carousel) {
 
 // FLIP-анимация: каждая карточка плавно переезжает из старой позиции
 // в новую, одновременно меняя размер. Остальные части страницы не затрагиваются.
-function animateStoryCards(carousel, previousPositions) {
+async function animateStoryCards(carousel, previousPositions) {
+  if (still) return;
+
   const zoom = Math.max(0.01, Number.parseFloat(page.style.zoom) || 1);
   const cards = Array.from(carousel.children).filter(isStoryCard);
+  const animations = [];
 
   for (const card of cards) {
     const key = storyCardKey(card);
@@ -240,7 +243,7 @@ function animateStoryCards(carousel, previousPositions) {
           easing: "cubic-bezier(0.22, 0.75, 0.25, 1)",
         },
       );
-      animation.addEventListener("finish", () => animation.cancel(), { once: true });
+      animations.push(animation);
     } else {
       const animation = card.animate(
         [
@@ -249,9 +252,11 @@ function animateStoryCards(carousel, previousPositions) {
         ],
         { duration: 420, easing: "ease-out" },
       );
-      animation.addEventListener("finish", () => animation.cancel(), { once: true });
+      animations.push(animation);
     }
   }
+
+  await Promise.all(animations.map((animation) => animation.finished.catch(() => {})));
 }
 
 async function switchState(next, sourceCard) {
@@ -288,7 +293,8 @@ async function switchState(next, sourceCard) {
       ...Array.from(targetCopy.childNodes, (node) => node.cloneNode(true)),
     );
 
-    requestAnimationFrame(() => animateStoryCards(sourceCarousel, previousPositions));
+    await new Promise((resolve) => requestAnimationFrame(resolve));
+    await animateStoryCards(sourceCarousel, previousPositions);
   } catch (error) {
     console.error("Не удалось переключить карточку:", error);
   } finally {
