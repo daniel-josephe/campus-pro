@@ -191,7 +191,7 @@ function findStoryCarousel(state, link) {
 function storyCardKey(card) {
   const label =
     card.getAttribute("aria-label") || card.querySelector(".l")?.textContent || "";
-  return label.replace(/\\s+/g, " ").trim().toLocaleLowerCase("ru");
+  return label.replace(/\s+/g, " ").trim().toLocaleLowerCase("ru");
 }
 
 function captureStoryCardPositions(carousel) {
