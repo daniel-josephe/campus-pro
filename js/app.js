@@ -234,6 +234,18 @@ window.addEventListener("click", (e) => {
   e.stopImmediatePropagation();
   switchState(next);
 }, true);
+
+// Остальные элементы управления страницы обрабатываются отдельно.
+document.addEventListener("click", (e) => {
+  const target = e.target instanceof Element ? e.target : e.target?.parentElement;
+  const control = target?.closest("[data-menu],[data-close],[data-back],.faq");
+  if (!control) return;
+
+  if (control.dataset.menu) openMenu(control.dataset.menu);
+  else if ("close" in control.dataset) close();
+  else if ("back" in control.dataset) leave(() => history.back());
+  else toggle(control);
+});
 addEventListener("keydown", (e) => {
   if (e.key === "Escape") close();
 });
