@@ -89,37 +89,61 @@ let switching = false;
 function switchState(next) {
   const cur = document.querySelector(".state:not([hidden])");
   close();
-  if (cur === next || switching) return;
+  if (!next || cur === next || switching) return;
   switching = true;
-  const out = cur.animate([{ opacity: 1 }, { opacity: 0 }], {
-    duration: ms(120),
-    easing: "ease-in-out",
-    fill: "forwards",
-  });
-  out.onfinish = () => {
-    const y = scrollY;
+
+  const y = scrollY;
+  next.hidden = false;
+  next.style.opacity = "0";
+  scrollTo({ top: y, behavior: "instant" });
+
+  const duration = ms(220);
+  const out = cur.animate(
+    [{ opacity: 1, transform: "translateY(0)" }, { opacity: 0, transform: "translateY(-8px)" }],
+    { duration, easing: "ease-in-out", fill: "forwards" },
+  );
+  const incoming = next.animate(
+    [{ opacity: 0, transform: "translateY(8px)" }, { opacity: 1, transform: "translateY(0)" }],
+    { duration, easing: "ease-out", fill: "forwards" },
+  );
+
+  Promise.all([out.finished, incoming.finished]).then(() => {
     cur.hidden = true;
     out.cancel();
-    next.hidden = false;
-    scrollTo({ top: y, behavior: "instant" });
-    next.animate([{ opacity: 0 }, { opacity: 1 }], {
-      duration: ms(150),
-      easing: "ease-in-out",
-    });
+    incoming.cancel();
+    next.style.removeProperty("opacity");
+    next.style.removeProperty("transform");
     switching = false;
-  };
+  }).catch(() => {
+    cur.hidden = true;
+    next.hidden = false;
+    next.style.removeProperty("opacity");
+    next.style.removeProperty("transform");
+    switching = false;
+  });
 }
 addEventListener("click", (e) => {
-  if (e.defaultPrevented || e.ctrlKey || e.metaKey || e.shiftKey) return;
+  if (e.defaultPrevented || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
   const t = e.target.closest(
-    '[data-menu],[data-close],[data-back],.faq,a[href$=".html"]',
+    '[data-menu],[data-close],[data-back],.faq,a[href]',
   );
   if (!t) return;
-  if (t.matches("a")) {
-    e.preventDefault();
-    const href = t.getAttribute("href"),
-      next = document.querySelector('[data-state="' + href.slice(0, -5) + '"]');
-    next ? switchState(next) : leave(() => (location.href = href));
+
+  if (t.matches("a[href]")) {
+    const href = t.getAttribute("href");
+    if (!href || /^(?:[a-z]+:)?\/\//i.test(href) || href.startsWith("mailto:") || href.startsWith("tel:")) return;
+
+    const file = href.split(/[?#]/, 1)[0].split("/").pop();
+    if (!file || !file.endsWith(".html")) return;
+
+    const stateName = decodeURIComponent(file.slice(0, -5));
+    const next = Array.from(document.querySelectorAll(".state[data-state]"))
+      .find((state) => state.dataset.state === stateName);
+
+    if (next) {
+      e.preventDefault();
+      switchState(next);
+    }
   } else if (t.dataset.menu) openMenu(t.dataset.menu);
   else if ("close" in t.dataset) close();
   else if ("back" in t.dataset) leave(() => history.back());
