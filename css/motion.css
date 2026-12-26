@@ -122,7 +122,11 @@ body.error-page {
 }
 
 
-/* Карусели «Новости» и «История»: немного больше места для текста карточек. */
-.story-expanded-card > .n:last-child > .n:nth-child(2) {
+/* Карусели «Новости» и «История»: расширяем нижний текстовый блок
+   и его вложенные контейнеры, чтобы ширина не ограничивалась 795px. */
+.story-expanded-card > .n:last-child,
+.story-expanded-card > .n:last-child > .n:nth-child(2),
+.story-expanded-card > .n:last-child > .n:nth-child(2) > .n,
+.story-expanded-card > .n:last-child > .n:nth-child(2) > .n > .n {
   width: 810px !important;
 }
