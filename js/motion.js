@@ -21,7 +21,10 @@
         );
       }
   });
-  for (const s of document.querySelectorAll(".state"))
+  // Скрытые варианты состояния не должны заранее получать opacity: 0.
+  // Иначе при первом открытии они все разом проигрывают анимацию появления.
+  const activeStates = document.querySelectorAll(".state:not([hidden])");
+  for (const s of activeStates)
     for (const el of s.querySelectorAll(".n")) {
       const card =
         parseFloat(el.style.borderRadius) >= 10 &&
