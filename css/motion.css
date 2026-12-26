@@ -171,37 +171,43 @@ body.error-page {
 
 
 
-/* Одинаковое скругление 22px для трёх девятиблочных сеток сайта. */
+/* Единое скругление 22px для всех карточек и изображений в сетках 3×3
+   на страницах «Абитуриенты», «Студентам» и «Партнёрам», а также в ЛК. */
 #n1001-3079 > a,
-#n1001-1870 > a {
+#n1001-681 > a,
+#n1001-1870 > a,
+#n1029-1207 > a,
+#n1036-989 > a,
+#n1029-1687 > a,
+#n1001-2491 > a {
   border-radius: 22px !important;
   overflow: hidden !important;
-  clip-path: inset(0 round 22px);
 }
 
-#n1001-3079 > a > .clip,
+/* Скругляем обёртки изображений и сами слои с фоновыми картинками. */
+#n1001-3079 > a .clip,
+#n1001-681 > a .clip,
+#n1001-1870 > a .clip,
+#n1029-1207 > a .clip,
+#n1036-989 > a .clip,
+#n1029-1687 > a .clip,
+#n1001-2491 > a .clip,
 #n1001-3079 > a [style*="url(img/"],
-#n1001-1870 > a > .clip,
-#n1001-1870 > a [style*="url(img/"] {
+#n1001-681 > a [style*="url(img/"],
+#n1001-1870 > a [style*="url(img/"],
+#n1029-1207 > a [style*="url(img/"],
+#n1036-989 > a [style*="url(img/"],
+#n1029-1687 > a [style*="url(img/"],
+#n1001-2491 > a [style*="url(img/"] {
   border-radius: 22px !important;
 }
 
-#n1001-3079 > a > .clip,
-#n1001-1870 > a > .clip {
+#n1001-3079 > a .clip,
+#n1001-681 > a .clip,
+#n1001-1870 > a .clip,
+#n1029-1207 > a .clip,
+#n1036-989 > a .clip,
+#n1029-1687 > a .clip,
+#n1001-2491 > a .clip {
   overflow: hidden !important;
-}
-
-/* Абитуриенты: те же свойства скругления, что у карточки «Калькулятор ЕГЭ». */
-#n1001-681 > a {
-  border-radius: 16px !important;
-  overflow: hidden !important;
-}
-
-#n1001-681 > a > .clip {
-  border-radius: 16px !important;
-  overflow: hidden !important;
-}
-
-#n1001-681 > a > .clip > .n {
-  border-radius: 16px !important;
 }
