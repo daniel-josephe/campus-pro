@@ -93,11 +93,12 @@
       c.hidden = !open;
       if (open) {
         const l = c.querySelector(".l");
-        c.style.width =
+        const width =
           l.offsetWidth +
           parseFloat(getComputedStyle(l.parentElement).left || 0) * 0 +
-          46 +
-          "px";
+          46;
+        c.style.width = width + "px";
+        initW.set(c, width);
         if (!still) c.animate([{ opacity: 0 }, { opacity: 1 }], 250);
       }
     });
