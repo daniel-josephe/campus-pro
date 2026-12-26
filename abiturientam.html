@@ -6,6 +6,40 @@
     <title>Абитуриентам</title>
     <link rel="stylesheet" href="css/style.css" />
     <link rel="stylesheet" href="css/motion.css" />
+    <style>
+      #admission-contact-form .admission-input,
+      #admission-contact-form .admission-textarea {
+        position: absolute; box-sizing: border-box; border: 0;
+        border-radius: 12px; background: transparent;
+        color: rgba(11, 27, 51, 1); font: 400 14px Onest, sans-serif;
+        outline: none;
+      }
+      #admission-contact-form .admission-input { padding: 0 15px; }
+      #admission-contact-form .admission-textarea {
+        inset: 0; width: 100%; height: 100%; padding: 12px 15px;
+        line-height: 20px; resize: none;
+      }
+      #admission-contact-form .admission-input::placeholder,
+      #admission-contact-form .admission-textarea::placeholder {
+        color: rgba(68, 80, 106, 0.65);
+      }
+      #admission-contact-form .admission-input:focus,
+      #admission-contact-form .admission-textarea:focus {
+        box-shadow: inset 0 0 0 2px rgba(36, 71, 214, 0.65);
+      }
+      #admission-contact-form .admission-checkbox {
+        position: absolute; left: 4px; top: 2.5px; width: 20px;
+        height: 20px; margin: 0; accent-color: #2447d6; cursor: pointer;
+      }
+      #admission-contact-form .admission-consent-label { cursor: pointer; }
+      #admission-contact-form .admission-submit {
+        padding: 0; border: 0; color: #fff; font: inherit; cursor: pointer;
+      }
+      #admission-contact-form .admission-submit:focus-visible,
+      #admission-contact-form .admission-checkbox:focus-visible {
+        outline: 2px solid #2447d6; outline-offset: 3px;
+      }
+    </style>
   </head>
   <body>
     <main id="page">
@@ -7285,8 +7319,9 @@
                     </div>
                   </div>
                 </div>
-                <div
-                  class="n"
+                <form
+                  class="n admission-form"
+                  id="admission-contact-form"
                   style="
                     width: 702px;
                     height: 620px;
@@ -7298,7 +7333,6 @@
                     );
                     border-radius: 16px;
                   "
-                  id="n1001-831"
                 >
                   <div
                     class="n"
@@ -7413,16 +7447,7 @@
                           border-width: 1px 1px 1px 1px;
                         "
                       ></i>
-                      <div
-                        class="n clip"
-                        style="
-                          width: 616px;
-                          height: 18px;
-                          left: 15px;
-                          top: 14.5px;
-                        "
-                        id="n1001-839"
-                      ></div>
+                      <input class="admission-input" id="admission-name" name="name" type="text" autocomplete="name" placeholder="Введите имя" aria-label="Имя" required style="left: 15px; top: 0; width: 616px; height: 48px" />
                     </div>
                   </div>
                   <div
@@ -7482,16 +7507,7 @@
                           border-width: 1px 1px 1px 1px;
                         "
                       ></i>
-                      <div
-                        class="n clip"
-                        style="
-                          width: 616px;
-                          height: 18px;
-                          left: 15px;
-                          top: 14.5px;
-                        "
-                        id="n1001-844"
-                      ></div>
+                      <input class="admission-input" id="admission-contact" name="contact" type="text" autocomplete="email" placeholder="Телефон или почта" aria-label="Телефон или почта" required style="left: 15px; top: 0; width: 616px; height: 48px" />
                     </div>
                   </div>
                   <div
@@ -7546,16 +7562,7 @@
                           border-width: 1px 1px 1px 1px;
                         "
                       ></i>
-                      <div
-                        class="n"
-                        style="
-                          width: 596px;
-                          height: 18px;
-                          left: 19px;
-                          top: 15px;
-                        "
-                        id="n1001-849"
-                      ></div>
+                      <input class="admission-input" id="admission-topic" name="topic" type="text" placeholder="Укажите тему обращения" aria-label="Тема" required style="left: 19px; top: 0; width: 596px; height: 48px" />
                     </div>
                   </div>
                   <div
@@ -7615,6 +7622,7 @@
                           border-width: 1px 1px 1px 1px;
                         "
                       ></i>
+                      <textarea class="admission-textarea" id="admission-question" name="question" placeholder="Опишите ваш вопрос" aria-label="Ваш вопрос" required></textarea>
                     </div>
                   </div>
                   <div
@@ -7622,32 +7630,10 @@
                     style="width: 646px; height: 26px; left: 28px; top: 506px"
                     id="n1001-853"
                   >
-                    <div
-                      class="n"
-                      style="
-                        width: 20px;
-                        height: 20px;
-                        left: 4px;
-                        top: 2.5px;
-                        background: linear-gradient(
-                          rgba(255, 255, 255, 1),
-                          rgba(255, 255, 255, 1)
-                        );
-                        border-radius: 2.5px;
-                      "
-                      id="n1001-854"
-                    >
-                      <i
-                        class="b"
-                        style="
-                          border-style: solid;
-                          border-color: rgba(0, 0, 0, 0.6);
-                          border-width: 1px 1px 1px 1px;
-                        "
-                      ></i>
-                    </div>
-                    <div
-                      class="n"
+                    <input class="admission-checkbox" type="checkbox" id="admission-consent" name="personal_data_consent" value="yes" required aria-label="Согласие на обработку персональных данных" />
+                    <label
+                      class="n admission-consent-label"
+                      for="admission-consent"
                       style="width: 311px; height: 21px; left: 37px; top: 2px"
                       id="n1001-855"
                     >
@@ -7669,15 +7655,16 @@
                           >Согласен на обработку персональных данных</span
                         ></span
                       >
-                    </div>
+                    </label>
                   </div>
                   <div
                     class="n p"
                     style="width: 646px; height: 48px; left: 28px; top: 544px"
                     id="n1001-856"
                   >
-                    <a
-                      class="n p"
+                    <button
+                      class="n p admission-submit"
+                      type="submit"
                       style="
                         width: 140px;
                         height: 48px;
@@ -7689,7 +7676,6 @@
                         );
                         border-radius: 12px;
                       "
-                      href="oshibka.html"
                       aria-label="Отправить"
                       id="n1001-857"
                       ><div
@@ -7720,10 +7706,9 @@
                             >Отправить</span
                           ></span
                         >
-                      </div></a
-                    >
+                      </div></button>
                   </div>
-                </div>
+                </form>
               </div>
             </div>
           </div>
@@ -8527,5 +8512,15 @@
     <script src="js/menus.js"></script>
     <script src="js/app.js"></script>
     <script src="js/motion.js"></script>
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        const form = document.getElementById("admission-contact-form");
+        if (!form) return;
+        form.addEventListener("submit", function (event) {
+          event.preventDefault();
+          window.alert("Форма заполнена. Отправка сообщений в демонстрационной версии не подключена.");
+        });
+      });
+    </script>
   </body>
 </html>
