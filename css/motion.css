@@ -131,8 +131,8 @@ body.error-page {
   width: 810px !important;
 }
 
-/* В описаниях раскрытых карточек схлопываем форматирующие пробелы HTML,
-   чтобы текст переносился по доступной ширине, а не сжимался из-за отступов. */
-.story-expanded-card > .n:last-child > .n:nth-child(2) > .n:nth-child(2) .l {
+/* В заголовках и описаниях раскрытых карточек схлопываем форматирующие
+   пробелы HTML, чтобы переносы строк исходной разметки не сжимали текст. */
+.story-expanded-card > .n:last-child > .n:nth-child(2) .l {
   white-space: normal !important;
 }
