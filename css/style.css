@@ -168,6 +168,17 @@ svg {
 .chip.sel span {
   color: #fff !important;
 }
+
+.state[data-state="programmy"] .chip:not(#n1030-162)::after {
+  content: "×";
+  position: absolute;
+  right: 8px;
+  top: 10px;
+  color: rgba(11, 27, 51, 1);
+  font: 400 14px Onest;
+  line-height: 24px;
+  pointer-events: none;
+}
 .alt,
 .open {
   left: 0;
