@@ -124,19 +124,37 @@ body.error-page {
 
 
 
-/* Карточка новости плавно раскрывается в выбранном состоянии. */
+/* Плавное раскрытие карточки без мигания заголовка раздела. */
 @supports (view-transition-name: selected-story-card) {
   ::view-transition-old(root),
   ::view-transition-new(root) {
     animation: none;
   }
 
+  /* Геометрия карточки плавно меняется от узкой к раскрытой. */
+  ::view-transition-group(selected-story-card) {
+    animation-duration: 480ms;
+    animation-timing-function: cubic-bezier(0.22, 0.75, 0.25, 1);
+  }
+
+  ::view-transition-image-pair(selected-story-card) {
+    isolation: isolate;
+  }
+
+  /* Старое содержимое уходит, новое появляется во время раскрытия. */
   ::view-transition-old(selected-story-card) {
-    animation: selected-card-out 180ms ease-in both;
+    animation: selected-card-out 150ms ease-out both;
   }
 
   ::view-transition-new(selected-story-card) {
-    animation: selected-card-in 280ms cubic-bezier(0.2, 0.75, 0.25, 1) both;
+    animation: selected-card-in 300ms ease-out 70ms both;
+  }
+
+  /* Текст «Новости» / «История» остаётся неподвижным и не мигает. */
+  ::view-transition-group(story-section-heading),
+  ::view-transition-old(story-section-heading),
+  ::view-transition-new(story-section-heading) {
+    animation: none !important;
   }
 
   @keyframes selected-card-out {
@@ -147,7 +165,7 @@ body.error-page {
 
   @keyframes selected-card-in {
     from {
-      opacity: 0.85;
+      opacity: 0;
     }
     to {
       opacity: 1;
