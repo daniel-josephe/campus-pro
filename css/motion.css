@@ -123,4 +123,6 @@ body.error-page {
 
 
 /* Карусели «Новости» и «История»: немного больше места для текста карточек. */
-.story-expanded-card > .n:last-child > .n:nth-child(2)
+.story-expanded-card > .n:last-child > .n:nth-child(2) {
+  width: 810px !important;
+}
