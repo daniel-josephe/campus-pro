@@ -103,9 +103,10 @@ function findCarouselBlock(root, link) {
   return Array.from(root.querySelectorAll(".n")).find(isCarouselBlock) || null;
 }
 function switchCarousel(current, next, link) {
+  if (switching) return true;
   const currentBlock = findCarouselBlock(current, link);
   const nextBlock = findCarouselBlock(next);
-  if (!currentBlock || !nextBlock || currentBlock === nextBlock || switching) return false;
+  if (!currentBlock || !nextBlock || currentBlock === nextBlock) return false;
 
   switching = true;
   const incoming = nextBlock.cloneNode(true);
