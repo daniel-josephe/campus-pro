@@ -197,10 +197,20 @@
   const setChip = (c, v) => {
     c.classList.toggle("sel", v);
     c.setAttribute("aria-pressed", v);
-    const w = word(c).replace("✕", "").trim();
     if (c !== more) {
-      const s = q(".l span", c).at(-1);
-      s.textContent = w + (v ? " ✕" : "");
+      const label = q(".l", c).at(-1);
+      const text = label.querySelector("span");
+      const w = text.textContent.replace("✕", "").trim();
+      text.textContent = w;
+      label.querySelector(".chip-clear")?.remove();
+      if (v) {
+        const clear = document.createElement("span");
+        clear.className = "chip-clear";
+        clear.textContent = "✕";
+        clear.setAttribute("aria-hidden", "true");
+        clear.style.cssText = "display:inline-block;margin-left:8px;font-size:14px;line-height:1;vertical-align:1px;";
+        label.append(clear);
+      }
       c.style.width = initW.get(c) + (v ? 24 : 0) + "px";
     }
   };
