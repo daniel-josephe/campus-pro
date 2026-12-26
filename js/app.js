@@ -158,16 +158,47 @@ addEventListener("pageshow", (e) => {
 });
 let switching = false;
 
-// Заголовок раздела переносится как общий элемент: он не мигает при смене карточек.
-function findStoryHeading(state) {
-  return Array.from(state.querySelectorAll(".l")).find((el) =>
-    /^(Новости|История)$/.test(el.textContent.replace(/\s+/g, " ").trim()),
-  ) || null;
+// Анимируем только карточки карусели. Остальная страница не участвует
+// в переходе и не получает общих снимков или эффектов затухания.
+function clearStoryCardAnimations(container) {
+  if (!container) return;
+  for (const card of container.querySelectorAll(".story-card-enter")) {
+    card.classList.remove("story-card-enter");
+    card.style.animationDelay = "";
+  }
 }
 
-// Новости и история: сначала загружаем изображения целевого состояния,
-// затем показываем его. Это исключает белые карточки во время переключения.
-async function switchState(next, sourceCard = null) {
+function animateStoryCards(container) {
+  if (still || !container) return;
+
+  const cards = Array.from(container.children).filter(
+    (el) => el.classList?.contains("n") && el.classList.contains("clip"),
+  );
+  if (!cards.length) return;
+
+  // Сбрасываем предыдущий запуск, чтобы повторное открытие анимировалось заново.
+  for (const card of cards) {
+    card.classList.remove("story-card-enter");
+    card.style.animationDelay = "";
+  }
+  void container.offsetWidth;
+
+  cards.forEach((card, index) => {
+    card.style.animationDelay = `${index * 55}ms`;
+    const cleanup = (event) => {
+      if (event.target !== card || event.animationName !== "story-card-appear") return;
+      card.removeEventListener("animationend", cleanup);
+      card.classList.remove("story-card-enter");
+      card.style.animationDelay = "";
+    };
+    card.addEventListener("animationend", cleanup);
+    card.classList.add("story-card-enter");
+  });
+}
+
+// Переключаем состояния без View Transition API: он создаёт снимки всего
+// документа и из-за этого мигают заголовки и остальные блоки.
+async function switchState(next) {
   const cur = document.querySelector(".state:not([hidden])");
   close();
   if (!next || cur === next || switching) return;
@@ -178,12 +209,10 @@ async function switchState(next, sourceCard = null) {
   let targetCarousel = targetLink?.parentElement || null;
   let targetCard = null;
 
-  // Ищем общий контейнер карусели: активная карточка в нём является
-  // соседним элементом, а ссылки могут быть вложены в дополнительные div.
+  // Находим непосредственно контейнер карусели по широкой активной карточке.
   while (targetCarousel && targetCarousel !== next) {
     targetCard = Array.from(targetCarousel.children).find(
       (el) =>
-        el !== targetLink &&
         el.classList?.contains("n") &&
         el.classList.contains("clip") &&
         el.tagName !== "A",
@@ -192,60 +221,29 @@ async function switchState(next, sourceCard = null) {
     targetCarousel = targetCarousel.parentElement;
   }
 
-  const sourceHeading = findStoryHeading(cur);
-  const targetHeading = findStoryHeading(next);
-  const canKeepHeading =
-    sourceHeading &&
-    targetHeading &&
-    sourceHeading.textContent.trim() === targetHeading.textContent.trim();
-
-  const canAnimateCard =
-    !still &&
-    typeof document.startViewTransition === "function" &&
-    sourceCard?.matches("a.n.clip") &&
-    targetCard;
-
   try {
     await Promise.race([
-      preloadStateImages(targetCarousel || next.firstElementChild?.children[1] || next),
+      preloadStateImages(targetCarousel || next),
       new Promise((resolve) => setTimeout(resolve, 1200)),
     ]);
 
-    const commit = () => {
-      next.hidden = false;
-      cur.hidden = true;
-      scrollTo({ top: y, behavior: "instant" });
-    };
+    clearStoryCardAnimations(cur);
+    next.hidden = false;
+    cur.hidden = true;
+    scrollTo({ top: y, behavior: "instant" });
 
-    if (canAnimateCard) {
-      // Переносим визуально именно нажатую карточку в её раскрытое состояние.
-      sourceCard.style.viewTransitionName = "selected-story-card";
-      targetCard.style.viewTransitionName = "selected-story-card";
-      if (canKeepHeading) {
-        sourceHeading.style.viewTransitionName = "story-section-heading";
-        targetHeading.style.viewTransitionName = "story-section-heading";
-      }
-
-      const transition = document.startViewTransition(commit);
-      try {
-        await transition.finished;
-      } catch {
-        commit();
-      } finally {
-        sourceCard.style.viewTransitionName = "";
-        targetCard.style.viewTransitionName = "";
-        if (canKeepHeading) {
-          sourceHeading.style.viewTransitionName = "";
-          targetHeading.style.viewTransitionName = "";
-        }
-      }
-    } else {
-      commit();
+    if (targetCarousel && targetCard) {
+      requestAnimationFrame(() => animateStoryCards(targetCarousel));
     }
   } catch (error) {
     console.error("Не удалось переключить состояние страницы:", error);
+    clearStoryCardAnimations(cur);
     next.hidden = false;
     cur.hidden = true;
+    scrollTo({ top: y, behavior: "instant" });
+    if (targetCarousel && targetCard) {
+      requestAnimationFrame(() => animateStoryCards(targetCarousel));
+    }
   } finally {
     switching = false;
   }
@@ -269,7 +267,7 @@ window.addEventListener("click", (e) => {
 
     e.preventDefault();
     e.stopImmediatePropagation();
-    if (next) switchState(next, link);
+    if (next) switchState(next);
     return;
   }
 
@@ -297,7 +295,7 @@ window.addEventListener("click", (e) => {
 
   e.preventDefault();
   e.stopImmediatePropagation();
-  switchState(next, link);
+  switchState(next);
 }, true);
 
 // Остальные элементы управления страницы обрабатываются отдельно.
