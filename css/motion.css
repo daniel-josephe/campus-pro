@@ -191,19 +191,17 @@ body.error-page {
   overflow: hidden !important;
 }
 
-
-/* Абитуриенты: такое же скругление, как у карточек с hover в других сетках. */
+/* Абитуриенты: те же свойства скругления, что у карточки «Калькулятор ЕГЭ». */
 #n1001-681 > a {
-  border-radius: 22px !important;
+  border-radius: 16px !important;
   overflow: hidden !important;
 }
 
-/* Скругляем видимую рамку изображений и маски внутри карточек. */
 #n1001-681 > a > .clip {
-  border-radius: 22px !important;
+  border-radius: 16px !important;
   overflow: hidden !important;
 }
 
-#n1001-681 > a > .clip > .n:first-child {
-  border-radius: 22px !important;
+#n1001-681 > a > .clip > .n {
+  border-radius: 16px !important;
 }
