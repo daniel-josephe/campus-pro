@@ -6,6 +6,43 @@
     <title>Программа</title>
     <link rel="stylesheet" href="css/style.css" />
     <link rel="stylesheet" href="css/motion.css" />
+    <style>
+      #program-contact-form .program-input,
+      #program-contact-form .program-textarea {
+        position: absolute; box-sizing: border-box; border: 0;
+        border-radius: 12px; background: transparent;
+        color: rgba(11, 27, 51, 1); font: 400 14px Onest, sans-serif;
+        outline: none;
+      }
+      #program-contact-form .program-input { padding: 0 15px; }
+      #program-contact-form .program-textarea {
+        inset: 0; width: 100%; height: 100%; padding: 12px 15px;
+        line-height: 20px; resize: none;
+      }
+      #program-contact-form .program-input::placeholder,
+      #program-contact-form .program-textarea::placeholder {
+        color: rgba(68, 80, 106, 0.65);
+      }
+      #n1001-1623:has(.program-input:focus) > .b,
+      #n1001-1628:has(.program-input:focus) > .b,
+      #n1001-1633:has(.program-input:focus) > .b,
+      #n1001-1637:has(.program-textarea:focus) > .b {
+        border-color: rgba(36, 71, 214, 0.85) !important;
+        border-width: 2px !important;
+      }
+      #program-contact-form .program-checkbox {
+        position: absolute; left: 4px; top: 2.5px; width: 20px;
+        height: 20px; margin: 0; accent-color: #2447d6; cursor: pointer;
+      }
+      #program-contact-form .program-consent-label { cursor: pointer; }
+      #program-contact-form .program-submit {
+        padding: 0; border: 0; color: #fff; font: inherit; cursor: pointer;
+      }
+      #program-contact-form .program-submit:focus-visible,
+      #program-contact-form .program-checkbox:focus-visible {
+        outline: 2px solid #2447d6; outline-offset: 3px;
+      }
+    </style>
   </head>
   <body>
     <main id="page">
@@ -9825,6 +9862,7 @@ priem@urfu.ru →"
                       >
                     </div>
                   </div>
+                  <form id="program-contact-form" style="display: contents" novalidate>
                   <div
                     class="n"
                     style="width: 646px; height: 73.5px; left: 28px; top: 112px"
@@ -9877,16 +9915,7 @@ priem@urfu.ru →"
                           border-width: 1px 1px 1px 1px;
                         "
                       ></i>
-                      <div
-                        class="n clip"
-                        style="
-                          width: 616px;
-                          height: 18px;
-                          left: 15px;
-                          top: 14.5px;
-                        "
-                        id="n1001-1624"
-                      ></div>
+                      <input class="program-input" id="program-name" name="name" type="text" autocomplete="name" placeholder="Введите имя" aria-label="Имя" required style="left: 15px; top: 0; width: 616px; height: 48px" />
                     </div>
                   </div>
                   <div
@@ -9946,16 +9975,7 @@ priem@urfu.ru →"
                           border-width: 1px 1px 1px 1px;
                         "
                       ></i>
-                      <div
-                        class="n clip"
-                        style="
-                          width: 616px;
-                          height: 18px;
-                          left: 15px;
-                          top: 14.5px;
-                        "
-                        id="n1001-1629"
-                      ></div>
+                      <input class="program-input" id="program-contact" name="contact" type="text" autocomplete="email" placeholder="Телефон или почта" aria-label="Телефон или почта" required style="left: 15px; top: 0; width: 616px; height: 48px" />
                     </div>
                   </div>
                   <div
@@ -10010,16 +10030,7 @@ priem@urfu.ru →"
                           border-width: 1px 1px 1px 1px;
                         "
                       ></i>
-                      <div
-                        class="n"
-                        style="
-                          width: 596px;
-                          height: 18px;
-                          left: 19px;
-                          top: 15px;
-                        "
-                        id="n1001-1634"
-                      ></div>
+                      <input class="program-input" id="program-topic" name="topic" type="text" placeholder="Укажите тему обращения" aria-label="Тема" required style="left: 19px; top: 0; width: 596px; height: 48px" />
                     </div>
                   </div>
                   <div
@@ -10079,6 +10090,7 @@ priem@urfu.ru →"
                           border-width: 1px 1px 1px 1px;
                         "
                       ></i>
+                      <textarea class="program-textarea" id="program-question" name="question" placeholder="Опишите ваш вопрос" aria-label="Ваш вопрос" required></textarea>
                     </div>
                   </div>
                   <div
@@ -10086,32 +10098,10 @@ priem@urfu.ru →"
                     style="width: 646px; height: 26px; left: 28px; top: 506px"
                     id="n1001-1638"
                   >
-                    <div
-                      class="n"
-                      style="
-                        width: 20px;
-                        height: 20px;
-                        left: 4px;
-                        top: 2.5px;
-                        background: linear-gradient(
-                          rgba(255, 255, 255, 1),
-                          rgba(255, 255, 255, 1)
-                        );
-                        border-radius: 2.5px;
-                      "
-                      id="n1001-1639"
-                    >
-                      <i
-                        class="b"
-                        style="
-                          border-style: solid;
-                          border-color: rgba(0, 0, 0, 0.6);
-                          border-width: 1px 1px 1px 1px;
-                        "
-                      ></i>
-                    </div>
-                    <div
-                      class="n"
+                    <input class="program-checkbox" type="checkbox" id="program-consent" name="personal_data_consent" value="yes" required aria-label="Согласие на обработку персональных данных" />
+                    <label
+                      class="n program-consent-label"
+                      for="program-consent"
                       style="width: 311px; height: 21px; left: 37px; top: 2px"
                       id="n1001-1640"
                     >
@@ -10133,15 +10123,16 @@ priem@urfu.ru →"
                           >Согласен на обработку персональных данных</span
                         ></span
                       >
-                    </div>
+                    </label>
                   </div>
                   <div
                     class="n p"
                     style="width: 646px; height: 48px; left: 28px; top: 544px"
                     id="n1001-1641"
                   >
-                    <a
-                      class="n p"
+                    <button
+                      class="n p program-submit"
+                      type="submit"
                       style="
                         width: 140px;
                         height: 48px;
@@ -10153,7 +10144,6 @@ priem@urfu.ru →"
                         );
                         border-radius: 12px;
                       "
-                      href="oshibka.html"
                       aria-label="Отправить"
                       id="n1001-1642"
                       ><div
@@ -10184,9 +10174,9 @@ priem@urfu.ru →"
                             >Отправить</span
                           ></span
                         >
-                      </div></a
-                    >
+                      </div></button>
                   </div>
+                  </form>
                 </div>
               </div>
             </div>
@@ -10991,5 +10981,16 @@ priem@urfu.ru →"
     <script src="js/menus.js"></script>
     <script src="js/app.js"></script>
     <script src="js/motion.js"></script>
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        const form = document.getElementById("program-contact-form");
+        if (!form) return;
+        form.addEventListener("submit", function (event) {
+          event.preventDefault();
+          if (!form.reportValidity()) return;
+          window.alert("Форма заполнена. Отправка сообщений в демонстрационной версии не подключена.");
+        });
+      });
+    </script>
   </body>
 </html>
