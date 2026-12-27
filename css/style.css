@@ -244,3 +244,8 @@ svg {
 .state[data-state="postuplenie"] .l {
   white-space: normal;
 }
+
+/* Футер страницы «Поступление»: не переносить длинную ссылку. */
+#n1029-1470 .l {
+  white-space: nowrap;
+}
