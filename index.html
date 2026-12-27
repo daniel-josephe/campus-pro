@@ -7,18 +7,11 @@
     <link rel="stylesheet" href="css/style.css" />
     <link rel="stylesheet" href="css/motion.css" />
     <style>
-      /* Карточки «Об университете»: одинаковая геометрия текста в обычном
-         и наведённом состояниях. Не меняем переносы и координаты при hover. */
+      /* В карточках «Об университете» схлопываем пробелы из форматирования
+         HTML. Строки уже разложены отдельными .l с заданными координатами,
+         поэтому одинаково выглядят в обычном и наведённом состояниях. */
       #n1001-158 .l {
-        white-space: pre !important;
-        transform: none !important;
-      }
-
-      #n1001-158 .hv > .alt {
-        position: absolute !important;
-        inset: 0 !important;
-        width: 100% !important;
-        height: 100% !important;
+        white-space: normal !important;
         transform: none !important;
       }
     </style>
