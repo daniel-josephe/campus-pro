@@ -241,7 +241,8 @@ svg {
 }
 
 /* Исправление переносов и пробелов в текстовых блоках страницы «Поступление». */
-.state[data-state="postuplenie"] .l {
+.state[data-state="postuplenie"] .l,
+.state[data-state="kalendar-priema"] .l {
   white-space: normal;
 }
 
@@ -251,6 +252,7 @@ svg {
 }
 
 /* Фон футера должен выходить за границы 1440px-контейнера на широком экране. */
-.state[data-state="postuplenie"] > .n.clip {
+.state[data-state="postuplenie"] > .n.clip,
+.state[data-state="kalendar-priema"] > .n.clip {
   overflow: visible;
 }
