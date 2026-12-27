@@ -317,6 +317,11 @@ window.addEventListener("click", (e) => {
   const link = target?.closest("a[href]");
   if (!link || link.hasAttribute("download") || (link.target && link.target !== "_self")) return;
 
+  // Закрываем раскрытое меню при выборе любого его пункта.
+  // Это нужно и для обычной навигации, и для переключения состояний
+  // внутри текущего документа.
+  if (link.closest("#menu")) close();
+
   // Карточки новостей и истории используют ссылки на состояние
   // внутри текущего документа, а не на отдельные HTML-файлы.
   const stateTarget = link.dataset.stateTarget;
