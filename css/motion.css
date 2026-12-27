@@ -219,3 +219,53 @@ body.error-page {
   overflow: hidden !important;
   clip-path: inset(0 round 16px);
 }
+
+/* Синий hover для всех карточек 3×3 на странице «Студентам». */
+#n1001-1870 > a,
+#n1029-1207 > a,
+#n1036-989 > a,
+#n1029-1687 > a {
+  isolation: isolate;
+  border-radius: 22px !important;
+  overflow: hidden !important;
+}
+
+#n1001-1870 > a::before,
+#n1029-1207 > a::before,
+#n1036-989 > a::before,
+#n1029-1687 > a::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: #2447d6;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.22s ease-in-out;
+  z-index: 1;
+}
+
+#n1001-1870 > a:hover::before,
+#n1029-1207 > a:hover::before,
+#n1036-989 > a:hover::before,
+#n1029-1687 > a:hover::before,
+#n1001-1870 > a:focus-visible::before,
+#n1029-1207 > a:focus-visible::before,
+#n1036-989 > a:focus-visible::before,
+#n1029-1687 > a:focus-visible::before {
+  opacity: 1;
+}
+
+#n1001-1870 > a > .clip,
+#n1029-1207 > a > .clip,
+#n1036-989 > a > .clip,
+#n1029-1687 > a > .clip {
+  z-index: 0;
+}
+
+#n1001-1870 > a > .n:not(.clip),
+#n1029-1207 > a > .n:not(.clip),
+#n1036-989 > a > .n:not(.clip),
+#n1029-1687 > a > .n:not(.clip) {
+  z-index: 2;
+}
