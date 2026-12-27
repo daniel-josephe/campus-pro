@@ -117,15 +117,33 @@ function openMenu(name) {
     timer = setTimeout(show, ms(130));
   }
 }
-function close() {
+function close(immediate = false) {
   if (menu.hidden) return;
   clearTimeout(timer);
+
+  if (immediate) {
+    menu.hidden = true;
+    menu.innerHTML = "";
+    menu.classList.remove("off");
+    return;
+  }
+
   menu.classList.add("off");
   timer = setTimeout(() => {
     menu.hidden = true;
     menu.innerHTML = "";
+    menu.classList.remove("off");
   }, ms(250));
 }
+
+// При уходе со страницы убираем меню до возможного восстановления
+// документа из back-forward cache.
+addEventListener("pagehide", () => {
+  clearTimeout(timer);
+  menu.hidden = true;
+  menu.innerHTML = "";
+  menu.classList.remove("off");
+});
 const top_ = (e) => parseFloat(e.style.top),
   h_ = (e) => parseFloat(e.style.height);
 function toggle(f) {
@@ -320,7 +338,7 @@ window.addEventListener("click", (e) => {
   // Закрываем раскрытое меню при выборе любого его пункта.
   // Это нужно и для обычной навигации, и для переключения состояний
   // внутри текущего документа.
-  if (link.closest("#menu")) close();
+  if (link.closest("#menu")) close(true);
 
   // Карточки новостей и истории используют ссылки на состояние
   // внутри текущего документа, а не на отдельные HTML-файлы.
