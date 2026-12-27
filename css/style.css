@@ -239,3 +239,8 @@ svg {
   white-space: pre;
   vertical-align: top;
 }
+
+/* Исправление переносов и пробелов в текстовых блоках страницы «Поступление». */
+.state[data-state="postuplenie"] .l {
+  white-space: normal;
+}
