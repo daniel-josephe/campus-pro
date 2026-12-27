@@ -211,3 +211,11 @@ body.error-page {
 #n1001-2491 > a .clip {
   overflow: hidden !important;
 }
+
+/* Надёжно обрезаем изображение карточки «УрФУ в цифрах» по скруглённым углам,
+   в том числе если карточка получает новый ID при копировании состояния. */
+.n[style*="0877ecbdf1f7"] {
+  border-radius: 16px !important;
+  overflow: hidden !important;
+  clip-path: inset(0 round 16px);
+}
