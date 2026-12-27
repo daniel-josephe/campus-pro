@@ -219,19 +219,23 @@ svg {
   display: none;
 }
 
-/* Фиксируем вторую часть хлебных крошек расписания в одной координате.
-   Она больше не зависит от ширины первой части при показе другого состояния недели. */
-#n1001-3502 .l,
-#n1036-1796 .l,
-#n1036-2044 .l {
-  width: 227px;
+/* Хлебные крошки расписания: фиксированная ширина первой части
+   не даёт пункту «→ Учёба» сдвигаться между состояниями календаря. */
+#n1001-3502 .l > span:first-child,
+#n1036-1796 .l > span:first-child,
+#n1036-2044 .l > span:first-child {
+  display: inline-block;
+  width: 173.35px;
+  white-space: pre;
+  vertical-align: top;
 }
 
 #n1001-3502 .l > span:nth-child(2),
 #n1036-1796 .l > span:nth-child(2),
 #n1036-2044 .l > span:nth-child(2) {
-  position: absolute;
-  left: 173.35px;
-  top: 0;
+  display: inline-block;
+  position: static;
   padding-left: 8px;
+  white-space: pre;
+  vertical-align: top;
 }
