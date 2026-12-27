@@ -256,3 +256,13 @@ svg {
 .state[data-state="kalendar-priema"] > .n.clip {
   overflow: visible;
 }
+
+/* Единое оформление девяти карточек: скругление и синяя заливка при наведении. */
+.nine > a {
+  border-radius: 22px !important;
+  overflow: hidden;
+}
+
+.nine > a:hover {
+  background: rgb(36, 71, 214) !important;
+}
