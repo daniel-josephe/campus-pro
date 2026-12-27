@@ -112,9 +112,9 @@ function openMenu(name) {
     show();
     menu.classList.remove("off");
   } else {
-    menu.classList.remove("off");
-    menu.firstElementChild.classList.add("swap");
-    timer = setTimeout(show, ms(130));
+    // При переключении разделов не скрываем весь оверлей меню.
+    // Подменяем только содержимое и плавно показываем новый экран.
+    show();
   }
 }
 function close(immediate = false) {
