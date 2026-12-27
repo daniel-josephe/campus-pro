@@ -7,9 +7,19 @@
     <link rel="stylesheet" href="css/style.css" />
     <link rel="stylesheet" href="css/motion.css" />
     <style>
-      /* Не допускаем автоматический перенос строк в hover-тексте карточек «Об университете». */
-      #n1001-158 .hv .l {
-        white-space: nowrap;
+      /* Карточки «Об университете»: одинаковая геометрия текста в обычном
+         и наведённом состояниях. Не меняем переносы и координаты при hover. */
+      #n1001-158 .l {
+        white-space: pre !important;
+        transform: none !important;
+      }
+
+      #n1001-158 .hv > .alt {
+        position: absolute !important;
+        inset: 0 !important;
+        width: 100% !important;
+        height: 100% !important;
+        transform: none !important;
       }
     </style>
   </head>
@@ -3629,7 +3639,7 @@
                             color: rgba(68, 80, 106, 1);
                             letter-spacing: 0px;
                           "
-                          >Комфортная городская среда для учебы, прогулок и
+                          >Комфортная городская среда для учёбы, прогулок и
                           отдыха
                         </span></span
                       ><span
@@ -3769,7 +3779,7 @@
                                   color: rgba(255, 255, 255, 1);
                                   letter-spacing: 0px;
                                 "
-                                >Комфортная городская среда для учебы, прогулок
+                                >Комфортная городская среда для учёбы, прогулок
                                 и отдыха
                               </span></span
                             ><span
@@ -3899,7 +3909,7 @@
                                       color: rgba(255, 255, 255, 1);
                                       letter-spacing: 0px;
                                     "
-                                    >Комфортная городская среда для учебы,
+                                    >Комфортная городская среда для учёбы,
                                     прогулок и отдыха
                                   </span></span
                                 ><span
