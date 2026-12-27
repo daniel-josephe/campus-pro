@@ -220,20 +220,20 @@ body.error-page {
   clip-path: inset(0 round 16px);
 }
 
-/* Синий hover для всех карточек 3×3 на странице «Студентам». */
-#n1001-1870 > a,
-#n1029-1207 > a,
-#n1036-989 > a,
-#n1029-1687 > a {
+/* Синий hover и скругление 22px для девяти карточек «Куда идут выпускники». */
+#n1001-3332 > a,
+#n1029-2102 > a,
+#n1036-1354 > a,
+#n1029-2418 > a {
   isolation: isolate;
   border-radius: 22px !important;
   overflow: hidden !important;
 }
 
-#n1001-1870 > a::before,
-#n1029-1207 > a::before,
-#n1036-989 > a::before,
-#n1029-1687 > a::before {
+#n1001-3332 > a::before,
+#n1029-2102 > a::before,
+#n1036-1354 > a::before,
+#n1029-2418 > a::before {
   content: "";
   position: absolute;
   inset: 0;
@@ -245,27 +245,27 @@ body.error-page {
   z-index: 1;
 }
 
-#n1001-1870 > a:hover::before,
-#n1029-1207 > a:hover::before,
-#n1036-989 > a:hover::before,
-#n1029-1687 > a:hover::before,
-#n1001-1870 > a:focus-visible::before,
-#n1029-1207 > a:focus-visible::before,
-#n1036-989 > a:focus-visible::before,
-#n1029-1687 > a:focus-visible::before {
+#n1001-3332 > a:hover::before,
+#n1029-2102 > a:hover::before,
+#n1036-1354 > a:hover::before,
+#n1029-2418 > a:hover::before,
+#n1001-3332 > a:focus-visible::before,
+#n1029-2102 > a:focus-visible::before,
+#n1036-1354 > a:focus-visible::before,
+#n1029-2418 > a:focus-visible::before {
   opacity: 1;
 }
 
-#n1001-1870 > a > .clip,
-#n1029-1207 > a > .clip,
-#n1036-989 > a > .clip,
-#n1029-1687 > a > .clip {
+#n1001-3332 > a > .clip,
+#n1029-2102 > a > .clip,
+#n1036-1354 > a > .clip,
+#n1029-2418 > a > .clip {
   z-index: 0;
 }
 
-#n1001-1870 > a > .n:not(.clip),
-#n1029-1207 > a > .n:not(.clip),
-#n1036-989 > a > .n:not(.clip),
-#n1029-1687 > a > .n:not(.clip) {
+#n1001-3332 > a > .n:not(.clip),
+#n1029-2102 > a > .n:not(.clip),
+#n1036-1354 > a > .n:not(.clip),
+#n1029-2418 > a > .n:not(.clip) {
   z-index: 2;
 }
