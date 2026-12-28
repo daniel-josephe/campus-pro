@@ -40,6 +40,12 @@
       const header = source.cloneNode(true);
       header.classList.add("site-header");
 
+      // Resolve the account icon from the shared header location, not the current page URL.
+      const accountAvatar = header.querySelector('a[href="lichnyy-kabinet.html"] img');
+      if (accountAvatar) {
+        accountAvatar.src = new URL("img/avatar.svg", headerUrl).href;
+      }
+
       const menuButton = header.querySelector("[data-menu]");
       if (menuButton) menuButton.dataset.menu = config.menu;
 
