@@ -39,9 +39,19 @@
 
       const header = source.cloneNode(true);
       header.classList.add("site-header");
+      header.style.zIndex = "10";
 
       // Resolve the account icon from the shared header location, not the current page URL.
-      const accountAvatar = header.querySelector('a[href="lichnyy-kabinet.html"] img');
+      const accountButton = header.querySelector('a[href="lichnyy-kabinet.html"]');
+      if (accountButton) {
+        accountButton.style.display = "block";
+        accountButton.style.visibility = "visible";
+        accountButton.style.opacity = "1";
+        accountButton.style.zIndex = "20";
+        accountButton.style.pointerEvents = "auto";
+      }
+
+      const accountAvatar = accountButton && accountButton.querySelector("img");
       if (accountAvatar) {
         accountAvatar.src = new URL("img/avatar.svg", headerUrl).href;
       }
