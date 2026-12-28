@@ -97,11 +97,11 @@ html {
   scroll-behavior: smooth;
   overflow-x: hidden;
 }
-#page,
-#menu > .n {
+.page,
+.menu > .layer {
   margin: 0 auto;
 }
-.n {
+.layer {
   position: absolute;
   display: block;
   transform-origin: 0 0;
@@ -111,38 +111,37 @@ html {
   text-decoration: none;
   text-align: left;
 }
-button.n {
+button.layer {
   background-color: transparent;
 }
-a.n,
-button.n,
+a.layer,
+button.layer,
 .faq {
   cursor: pointer;
 }
-.n:focus-visible {
+.layer:focus-visible {
   outline: 2px solid #06f;
   outline-offset: 2px;
 }
-.clip {
+.layer_clipped {
   overflow: hidden;
 }
-.l {
+.text {
   position: absolute;
   white-space: pre;
 }
 
 /* Исправление переносов и пробелов в описаниях карточек «Будущие профессии». */
-#n1001-1447 .l {
+.profession-list .text {
   white-space: normal;
 }
 
 /* Исправление пробелов в текстовых блоках страницы абитуриентам. */
-.faq .l,
-#n1001-780 .l,
-#n1001-835 .l {
+.faq .text,
+.text-block_wrap .text {
   white-space: normal;
 }
-.b {
+.layer__border {
   position: absolute;
   inset: 0;
   border-radius: inherit;
@@ -152,87 +151,83 @@ svg {
   position: absolute;
   overflow: visible;
 }
-.p,
+.layer_clickable,
 .chip {
   cursor: pointer;
 }
-.cut {
+.text_truncated {
   max-width: 155px;
   overflow: hidden;
   text-overflow: ellipsis;
 }
-.cut span {
+.text_truncated span {
   white-space: pre;
 }
-.picked span {
+.layer_picked span {
   color: rgb(36, 71, 214) !important;
 }
 .state[hidden],
-.n[hidden] {
+.layer[hidden] {
   display: none;
 }
-.state > .n > .n:first-child {
+.state > .layer > .layer:first-child {
   z-index: 1;
 }
-.chip.sel {
+.chip.chip_selected {
   background: rgb(12, 27, 51) !important;
 }
-.chip.sel span {
+.chip.chip_selected span {
   color: #fff !important;
 }
 
-.alt,
-.open {
+.swap__hover,
+.faq__opened {
   left: 0;
   top: 0;
   width: 100%;
   height: 100%;
 }
-.nine > a:hover {
+.tile-grid > a:hover {
   background: rgb(36, 71, 214) !important;
 }
-.nine > a:hover > [id]:first-child:not(:nth-last-child(2)) {
+.tile-grid > a:hover > .layer:first-child:not(:nth-last-child(2)) {
   visibility: hidden;
 }
-.alt {
+.swap__hover {
   visibility: hidden;
   pointer-events: none;
 }
-.hv:hover > .alt {
+.swap:hover > .swap__hover {
   visibility: visible;
 }
-.open,
-.faq.on > .shut {
+.faq__opened,
+.faq.faq_open > .faq__closed {
   display: none;
 }
-.faq.on > .open {
+.faq.faq_open > .faq__opened {
   display: block;
 }
-#menu {
+.menu {
   position: fixed;
   inset: 0;
   overflow: auto;
   background: rgba(0, 0, 0, 0.4);
   z-index: 9;
 }
-#menu[hidden] {
+.menu[hidden] {
   display: none;
 }
 
 /* Хлебные крошки расписания: фиксированная ширина первой части
    не даёт пункту «→ Учёба» сдвигаться между состояниями календаря. */
-#n1001-3502 .l > span:first-child,
-#n1036-1796 .l > span:first-child,
-#n1036-2044 .l > span:first-child {
+.breadcrumbs_fixed .text > span:first-child {
   display: inline-block;
   width: 173.35px;
   white-space: pre;
   vertical-align: top;
 }
 
-#n1001-3502 .l > span:nth-child(2),
-#n1036-1796 .l > span:nth-child(2),
-#n1036-2044 .l > span:nth-child(2) {
+.breadcrumbs_fixed .text > span:nth-child(2) {
   display: inline-block;
   position: static;
   padding-left: 5px;
@@ -241,33 +236,33 @@ svg {
 }
 
 /* Исправление переносов и пробелов в текстовых блоках страницы «Поступление». */
-.state[data-state="postuplenie"] .l,
-.state[data-state="kalendar-priema"] .l {
+.state[data-state="postuplenie"] .text,
+.state[data-state="kalendar-priema"] .text {
   white-space: normal;
 }
 
 /* Фон футера должен выходить за границы 1440px-контейнера на широком экране. */
-.state[data-state="postuplenie"] > .n.clip,
-.state[data-state="kalendar-priema"] > .n.clip {
+.state[data-state="postuplenie"] > .layer.layer_clipped,
+.state[data-state="kalendar-priema"] > .layer.layer_clipped {
   overflow: visible;
 }
 
 /* Единое оформление девяти карточек: скругление и синяя заливка при наведении. */
-.nine > a {
+.tile-grid > a {
   border-radius: 22px !important;
   overflow: hidden;
 }
 
-.nine > a:hover {
+.tile-grid > a:hover {
   background: rgb(36, 71, 214) !important;
 }
 
 
 /* Адрес в карточке «Как добраться»: равные интервалы между строками. */
-#n1001-401 .l,
-#n1001-401 .l span {
+.address-title .text,
+.address-title .text span {
   line-height: 34px !important;
 }
-#n1001-401 .l span {
+.address-title .text span {
   display: block;
 }

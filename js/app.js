@@ -102,15 +102,15 @@ function openMenu(name) {
     menu.innerHTML = MENUS[name];
     fit();
     const n = menu.firstElementChild;
-    n.classList.add("swap");
+    n.classList.add("menu__panel_switching");
     n.offsetWidth;
-    n.classList.remove("swap");
+    n.classList.remove("menu__panel_switching");
   };
   if (menu.hidden) {
-    menu.classList.add("off");
+    menu.classList.add("menu_hidden");
     menu.hidden = false;
     show();
-    menu.classList.remove("off");
+    menu.classList.remove("menu_hidden");
   } else {
     // При переключении разделов не скрываем весь оверлей меню.
     // Подменяем только содержимое и плавно показываем новый экран.
@@ -124,15 +124,15 @@ function close(immediate = false) {
   if (immediate) {
     menu.hidden = true;
     menu.innerHTML = "";
-    menu.classList.remove("off");
+    menu.classList.remove("menu_hidden");
     return;
   }
 
-  menu.classList.add("off");
+  menu.classList.add("menu_hidden");
   timer = setTimeout(() => {
     menu.hidden = true;
     menu.innerHTML = "";
-    menu.classList.remove("off");
+    menu.classList.remove("menu_hidden");
   }, ms(250));
 }
 
@@ -142,16 +142,16 @@ addEventListener("pagehide", () => {
   clearTimeout(timer);
   menu.hidden = true;
   menu.innerHTML = "";
-  menu.classList.remove("off");
+  menu.classList.remove("menu_hidden");
 });
 const top_ = (e) => parseFloat(e.style.top),
   h_ = (e) => parseFloat(e.style.height);
 function toggle(f) {
-  const on = f.classList.toggle("on");
+  const on = f.classList.toggle("faq_open");
   f.setAttribute("aria-expanded", on);
   const d = (on ? 1 : -1) * (f.dataset.oh - f.dataset.h),
     move = (el, k, v) => {
-      el.classList.add("moving");
+      el.classList.add("layer_moving");
       el.style[k] = v + "px";
     };
   for (
@@ -161,13 +161,13 @@ function toggle(f) {
   ) {
     const bottom = top_(e) + h_(e) - (e === f ? 0 : d);
     for (const s of e.parentElement.children)
-      if (s !== e && s.classList.contains("n") && top_(s) >= bottom - 1)
+      if (s !== e && s.classList.contains("layer") && top_(s) >= bottom - 1)
         move(s, "top", top_(s) + d);
     if (e === f) move(f, "height", +(on ? f.dataset.oh : f.dataset.h));
     move(e.parentElement, "height", h_(e.parentElement) + d);
   }
   /* the expand icon turns into its new shape */
-  for (const l of f.querySelectorAll((on ? ".open" : ".shut") + " .l"))
+  for (const l of f.querySelectorAll((on ? ".faq__opened" : ".faq__closed") + " .text"))
     if (/^[+−–×✕▾▴⌄]$/.test(l.textContent.trim()) && !still)
       l.animate([{ rotate: on ? "-90deg" : "90deg" }, { rotate: "0deg" }], {
         duration: 250,
@@ -178,7 +178,7 @@ function leave(go) {
   go();
 }
 addEventListener("pageshow", (e) => {
-  document.body.classList.remove("leaving");
+  document.body.classList.remove("layer_leaving");
   if (e.persisted && !still)
     page.animate([{ opacity: 0 }, { opacity: 1 }], {
       duration: 160,
@@ -194,8 +194,8 @@ let switching = false;
 // остаются теми же DOM-элементами и не мигают.
 function isStoryCard(el) {
   return (
-    el?.classList?.contains("n") &&
-    el.classList.contains("clip") &&
+    el?.classList.contains("layer") &&
+    el.classList.contains("layer_clipped") &&
     (el.tagName === "A" || el.tagName === "DIV")
   );
 }
@@ -216,7 +216,7 @@ function findStoryCarousel(state, link) {
       node.classList.add("story-carousel");
       for (const card of children)
         if (isStoryCard(card) && card.tagName !== "A")
-          card.classList.add("story-expanded-card");
+          card.classList.add("story-carousel__card_expanded");
       return node;
     }
   }
@@ -235,7 +235,7 @@ for (const state of document.querySelectorAll(".state[data-state]")) {
 
 function storyCardKey(card) {
   const label =
-    card.getAttribute("aria-label") || card.querySelector(".l")?.textContent || "";
+    card.getAttribute("aria-label") || card.querySelector(".text")?.textContent || "";
   return label.replace(/\s+/g, " ").trim().toLocaleLowerCase("ru");
 }
 

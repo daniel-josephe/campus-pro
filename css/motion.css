@@ -2,13 +2,13 @@ html {
   overflow-y: scroll;
   background: #f3f5f9;
 }
-#page {
+.page {
   width: 1440px;
 }
-.foot {
+.layer_bleed {
   clip-path: inset(0 -100vmax);
 }
-#page {
+.page {
   animation: fade 0.14s ease-out both;
 }
 @keyframes fade {
@@ -16,66 +16,66 @@ html {
     opacity: 0;
   }
 }
-#menu {
+.menu {
   transition: opacity 0.25s ease-in-out;
 }
-#menu.off {
+.menu.menu_hidden {
   opacity: 0;
 }
-#menu > .n {
+.menu > .layer {
   transition:
     opacity 0.15s ease-in-out,
     translate 0.15s ease-in-out;
 }
-#menu.off > .n,
-#menu > .n.swap {
+.menu.menu_hidden > .layer,
+.menu > .layer.menu__panel_switching {
   opacity: 0;
   translate: 0 -10px;
 }
-.hv > .alt {
+.swap > .swap__hover {
   opacity: 0;
   transition:
     opacity 0.18s ease-in-out,
     visibility 0.18s;
 }
-.hv:hover > .alt {
+.swap:hover > .swap__hover {
   opacity: 1;
 }
-.nine > a {
+.tile-grid > a {
   transition: background-color 0.18s ease-in-out;
 }
-.nine > a > .n {
+.tile-grid > a > .layer {
   transition: opacity 0.18s ease-in-out;
 }
-.nine > a:hover > [id]:first-child:not(:nth-last-child(2)) {
+.tile-grid > a:hover > .layer:first-child:not(:nth-last-child(2)) {
   visibility: visible;
   opacity: 0;
 }
 .faq {
   overflow: hidden;
 }
-.faq > .shut,
-.faq > .open {
+.faq > .faq__closed,
+.faq > .faq__opened {
   display: block;
   transition:
     opacity 0.25s ease-in-out,
     visibility 0.25s;
 }
-.faq > .open,
-.faq.on > .shut {
+.faq > .faq__opened,
+.faq.faq_open > .faq__closed {
   opacity: 0;
   visibility: hidden;
 }
-.faq.on > .open {
+.faq.faq_open > .faq__opened {
   opacity: 1;
   visibility: visible;
 }
-.moving {
+.layer_moving {
   transition:
     top 0.25s ease-in-out,
     height 0.25s ease-in-out;
 }
-#n1030-201 > .n {
+.program-results > .layer {
   transition:
     left 0.25s ease-in-out,
     top 0.25s ease-in-out;
@@ -99,50 +99,48 @@ body.error-page {
 }
 
 /* Первый блок «Менеджер интернет-проектов»: обычное состояние вместо постоянно активного синего. */
-#n1001-1449 {
+.profession-card_plain {
   background: #fff !important;
 }
-#n1001-1449 .l span {
+.profession-card_plain .text span {
   color: #0b1b33 !important;
 }
-#n1001-1449 i.b {
+.profession-card_plain i.layer__border {
   border-color: #0b1b33 !important;
 }
 
 /* Первый блок профессий использует тот же синий hover-фон, что и остальные. */
-#n1044-2151,
-#n1044-2165 {
+.profession-card_accent {
   background: #2447d6 !important;
 }
 
 /* При наведении текст первого блока профессий всегда белый. */
-#n1044-2151 .l span,
-#n1044-2165 .l span {
+.profession-card_accent .text span {
   color: #fff !important;
 }
 
 
 /* Карусели «Новости» и «История»: расширяем нижний текстовый блок
    и его вложенные контейнеры, чтобы ширина не ограничивалась 795px. */
-.story-expanded-card > .n:last-child,
-.story-expanded-card > .n:last-child > .n:nth-child(2),
-.story-expanded-card > .n:last-child > .n:nth-child(2) > .n,
-.story-expanded-card > .n:last-child > .n:nth-child(2) > .n > .n {
+.story-carousel__card_expanded > .layer:last-child,
+.story-carousel__card_expanded > .layer:last-child > .layer:nth-child(2),
+.story-carousel__card_expanded > .layer:last-child > .layer:nth-child(2) > .layer,
+.story-carousel__card_expanded > .layer:last-child > .layer:nth-child(2) > .layer > .layer {
   width: 810px !important;
 }
 
 /* В заголовках и описаниях раскрытых карточек схлопываем форматирующие
    пробелы HTML, чтобы переносы строк исходной разметки не сжимали текст. */
-.story-expanded-card > .n:last-child > .n:nth-child(2) .l {
+.story-carousel__card_expanded > .layer:last-child > .layer:nth-child(2) .text {
   white-space: normal !important;
 }
 
 /* Личный кабинет: синий hover для всех девяти карточек сетки 3×3. */
-#n1001-3079 > a {
+.cabinet-grid > a {
   isolation: isolate;
 }
 
-#n1001-3079 > a::before {
+.cabinet-grid > a::before {
   content: "";
   position: absolute;
   inset: 0;
@@ -154,17 +152,17 @@ body.error-page {
   z-index: 1;
 }
 
-#n1001-3079 > a:hover::before,
-#n1001-3079 > a:focus-visible::before {
+.cabinet-grid > a:hover::before,
+.cabinet-grid > a:focus-visible::before {
   opacity: 1;
 }
 
 /* Изображения остаются под синим слоем, а подписи и стрелки — над ним. */
-#n1001-3079 > a > .clip {
+.cabinet-grid > a > .layer_clipped {
   z-index: 0;
 }
 
-#n1001-3079 > a > .n:not(.clip) {
+.cabinet-grid > a > .layer:not(.layer_clipped) {
   z-index: 2;
 }
 
@@ -173,67 +171,41 @@ body.error-page {
 
 /* Единое скругление 22px для всех карточек и изображений в сетках 3×3
    на страницах «Абитуриенты», «Студентам» и «Партнёрам», а также в ЛК. */
-#n1001-3079 > a,
-#n1001-681 > a,
-#n1001-1870 > a,
-#n1029-1207 > a,
-#n1036-989 > a,
-#n1029-1687 > a,
-#n1001-2491 > a {
+.cabinet-grid > a,
+.rounded-grid > a {
   border-radius: 22px !important;
   overflow: hidden !important;
 }
 
 /* Скругляем обёртки изображений и сами слои с фоновыми картинками. */
-#n1001-3079 > a .clip,
-#n1001-681 > a .clip,
-#n1001-1870 > a .clip,
-#n1029-1207 > a .clip,
-#n1036-989 > a .clip,
-#n1029-1687 > a .clip,
-#n1001-2491 > a .clip,
-#n1001-3079 > a [style*="url(img/"],
-#n1001-681 > a [style*="url(img/"],
-#n1001-1870 > a [style*="url(img/"],
-#n1029-1207 > a [style*="url(img/"],
-#n1036-989 > a [style*="url(img/"],
-#n1029-1687 > a [style*="url(img/"],
-#n1001-2491 > a [style*="url(img/"] {
+.cabinet-grid > a .layer_clipped,
+.rounded-grid > a .layer_clipped,
+.cabinet-grid > a [style*="url(img/"],
+.rounded-grid > a [style*="url(img/"] {
   border-radius: 22px !important;
 }
 
-#n1001-3079 > a .clip,
-#n1001-681 > a .clip,
-#n1001-1870 > a .clip,
-#n1029-1207 > a .clip,
-#n1036-989 > a .clip,
-#n1029-1687 > a .clip,
-#n1001-2491 > a .clip {
+.cabinet-grid > a .layer_clipped,
+.rounded-grid > a .layer_clipped {
   overflow: hidden !important;
 }
 
 /* Надёжно обрезаем изображение карточки «УрФУ в цифрах» по скруглённым углам,
    в том числе если карточка получает новый ID при копировании состояния. */
-.n[style*="0877ecbdf1f7"] {
+.layer[style*="0877ecbdf1f7"] {
   border-radius: 16px !important;
   overflow: hidden !important;
   clip-path: inset(0 round 16px);
 }
 
 /* Синий hover и скругление 22px для девяти карточек «Куда идут выпускники». */
-#n1001-3332 > a,
-#n1029-2102 > a,
-#n1036-1354 > a,
-#n1029-2418 > a {
+.overlay-grid > a {
   isolation: isolate;
   border-radius: 22px !important;
   overflow: hidden !important;
 }
 
-#n1001-3332 > a::before,
-#n1029-2102 > a::before,
-#n1036-1354 > a::before,
-#n1029-2418 > a::before {
+.overlay-grid > a::before {
   content: "";
   position: absolute;
   inset: 0;
@@ -245,27 +217,15 @@ body.error-page {
   z-index: 1;
 }
 
-#n1001-3332 > a:hover::before,
-#n1029-2102 > a:hover::before,
-#n1036-1354 > a:hover::before,
-#n1029-2418 > a:hover::before,
-#n1001-3332 > a:focus-visible::before,
-#n1029-2102 > a:focus-visible::before,
-#n1036-1354 > a:focus-visible::before,
-#n1029-2418 > a:focus-visible::before {
+.overlay-grid > a:hover::before,
+.overlay-grid > a:focus-visible::before {
   opacity: 1;
 }
 
-#n1001-3332 > a > .clip,
-#n1029-2102 > a > .clip,
-#n1036-1354 > a > .clip,
-#n1029-2418 > a > .clip {
+.overlay-grid > a > .layer_clipped {
   z-index: 0;
 }
 
-#n1001-3332 > a > .n:not(.clip),
-#n1029-2102 > a > .n:not(.clip),
-#n1036-1354 > a > .n:not(.clip),
-#n1029-2418 > a > .n:not(.clip) {
+.overlay-grid > a > .layer:not(.layer_clipped) {
   z-index: 2;
 }

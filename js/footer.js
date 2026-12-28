@@ -15,7 +15,7 @@
 
     for (const state of document.querySelectorAll(".state")) {
       const canvas = state.firstElementChild;
-      if (!canvas || !canvas.classList.contains("n")) continue;
+      if (!canvas || !canvas.classList.contains("layer")) continue;
 
       const canvasHeight = Number.parseFloat(canvas.style.height);
       if (!Number.isFinite(canvasHeight)) continue;

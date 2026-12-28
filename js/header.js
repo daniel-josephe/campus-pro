@@ -34,7 +34,7 @@
 
     for (const state of document.querySelectorAll(".state")) {
       const canvas = state.firstElementChild;
-      if (!canvas || !canvas.classList.contains("n")) continue;
+      if (!canvas || !canvas.classList.contains("layer")) continue;
       if (canvas.querySelector(":scope > .site-header")) continue;
 
       const header = source.cloneNode(true);
@@ -48,7 +48,7 @@
       // восстанавливаем её отдельно, не затрагивая кнопку меню.
       if (!accountButton) {
         accountButton = document.createElement("a");
-        accountButton.className = "n p";
+        accountButton.className = "layer layer_clickable";
         accountButton.style.cssText =
           "width:67px;height:44px;left:1333px;top:17.5px;" +
           "background:linear-gradient(rgba(36,71,214,1),rgba(36,71,214,1));" +
@@ -57,7 +57,7 @@
         accountButton.setAttribute("aria-label", "Личный кабинет");
 
         const iconContainer = document.createElement("div");
-        iconContainer.className = "n";
+        iconContainer.className = "layer";
         iconContainer.style.cssText =
           "width:21px;height:24px;left:23px;top:10px";
 
@@ -92,7 +92,7 @@
           (link) => link.getAttribute("href") === config.active
         );
         if (activeLink) {
-          const underline = activeLink.querySelector(":scope > .b");
+          const underline = activeLink.querySelector(":scope > .layer__border");
           if (underline) underline.style.borderColor = "rgba(36, 71, 214, 1)";
           activeLink.setAttribute("aria-current", "page");
           activeLink.style.pointerEvents = "none";

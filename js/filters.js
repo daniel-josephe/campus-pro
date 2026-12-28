@@ -9,7 +9,7 @@
     findFooter = () => main.closest(".state").firstElementChild.querySelector(":scope > .site-footer"),
     page = main.parentElement,
     start = el("1029-141");
-  const cards = q(":scope>.n", grid),
+  const cards = q(":scope>.layer", grid),
     chips = q(".chip", el("1030-141")),
     px = (e) => parseFloat(e.style.height);
   const word = (c) => c.textContent.trim().replace(/\s*▾/, "");
@@ -20,7 +20,7 @@
     pay: ["Бюджет", "Платное"],
   };
   const data = cards.map((c) => {
-    const lines = q(".l", c).map((l) => l.textContent),
+    const lines = q(".text", c).map((l) => l.textContent),
       meta = lines[0].split("·").map((x) => x.trim().toLowerCase()),
       text = lines.join(" ").toLowerCase();
     return {
@@ -28,7 +28,7 @@
       level: meta[0],
       form: meta[1],
       subjects: text.includes("егэ:") ? text.slice(text.indexOf("егэ:")) : "",
-      name: q(":scope>.n", c),
+      name: q(":scope>.layer", c),
     };
   });
   const tpl = (id) => {
@@ -43,10 +43,10 @@
   };
   const empty = tpl("empty"),
     bar = tpl("bar");
-  const reset = q(".n", empty).filter(
+  const reset = q(".layer", empty).filter(
     (n) => n.textContent.trim() === "Сбросить фильтры",
   )[0];
-  reset.classList.add("p");
+  reset.classList.add("layer_clickable");
   reset.tabIndex = 0;
   reset.setAttribute("role", "button");
   empty.style.top = "0";
@@ -77,7 +77,7 @@
     const c = base.cloneNode(true);
     c.removeAttribute("id");
     q("[id]", c).forEach((x) => x.removeAttribute("id"));
-    const s = c.querySelector(".l span");
+    const s = c.querySelector(".text span");
     s.textContent = name;
     c.style.top = moreTop + i * step + "px";
     c.hidden = true;
@@ -92,7 +92,7 @@
     extra.forEach((c) => {
       c.hidden = !open;
       if (open) {
-        const l = c.querySelector(".l");
+        const l = c.querySelector(".text");
         const width =
           l.offsetWidth +
           parseFloat(getComputedStyle(l.parentElement).left || 0) * 0 +
@@ -103,7 +103,7 @@
       }
     });
     more.style.top = parseFloat(more.style.top) + d + "px";
-    more.querySelector(".l span").textContent = open ? "свернуть ▴" : "ещё ▾";
+    more.querySelector(".text span").textContent = open ? "свернуть ▴" : "ещё ▾";
     more.style.width = open ? "125px" : "83px";
     for (let e = base.parentElement; e !== box; e = e.parentElement) {
       e.style.height = px(e) + d + "px";
@@ -117,7 +117,7 @@
       chips
         .filter(
           (c) =>
-            c.classList.contains("sel") &&
+            c.classList.contains("chip_selected") &&
             groups[k].includes(word(c).replace("✕", "").trim()),
         )
         .map((c) => word(c).replace("✕", "").trim().toLowerCase());
@@ -155,33 +155,33 @@
     if (foot) foot.style.top = baseH.foot + d + "px";
   }
   const picked = [];
-  const pills = q(".n", bar).filter((c) =>
+  const pills = q(".layer", bar).filter((c) =>
     [...c.children].some(
-      (x) => x.classList.contains("n") && x.textContent.trim() === "✕",
+      (x) => x.classList.contains("layer") && x.textContent.trim() === "✕",
     ),
   );
   function drawBar(none) {
     bar.hidden = none || !picked.length;
     start.style.display = none || picked.length ? "none" : "";
-    const count = q(".l", bar).find((l) => l.textContent.includes("Выбрано"));
+    const count = q(".text", bar).find((l) => l.textContent.includes("Выбрано"));
     count.firstElementChild.textContent = "Выбрано: " + picked.length + "/3";
     pills.forEach((p, i) => {
       p.style.display = picked[i] ? "" : "none";
       if (!picked[i]) return;
-      const l = q(".l", p).filter((x) => x.textContent.trim() !== "✕");
+      const l = q(".text", p).filter((x) => x.textContent.trim() !== "✕");
       l[0].firstElementChild.textContent = picked[i].title;
-      l[0].classList.add("cut");
+      l[0].classList.add("text_truncated");
       l.slice(1).forEach((x) => (x.style.display = "none"));
       p.dataset.drop = i;
-      p.classList.add("p");
+      p.classList.add("layer_clickable");
     });
   }
   const toggles = [];
   for (const d of data) {
-    const lab = q(".l", d.el).find((l) => l.textContent.trim() === "сравнить");
-    const hit = lab.closest(".n").parentElement;
-    const title = q(".l", d.el)[1].textContent.trim();
-    hit.classList.add("p", "cmp");
+    const lab = q(".text", d.el).find((l) => l.textContent.trim() === "сравнить");
+    const hit = lab.closest(".layer").parentElement;
+    const title = q(".text", d.el)[1].textContent.trim();
+    hit.classList.add("layer_clickable", "layer_compare");
     hit.tabIndex = 0;
     hit.setAttribute("role", "button");
     toggles.push({ hit, title });
@@ -191,23 +191,23 @@
     if (i >= 0) picked.splice(i, 1);
     else if (picked.length < 3) picked.push(t);
     toggles.forEach((x) => {
-      x.hit.classList.toggle("picked", picked.includes(x));
+      x.hit.classList.toggle("layer_picked", picked.includes(x));
       x.hit.setAttribute("aria-pressed", picked.includes(x));
     });
     apply();
   }
   const setChip = (c, v) => {
-    c.classList.toggle("sel", v);
+    c.classList.toggle("chip_selected", v);
     c.setAttribute("aria-pressed", v);
     if (c !== more) {
-      const label = q(".l", c).at(-1);
+      const label = q(".text", c).at(-1);
       const text = label.querySelector("span");
       const w = text.textContent.replace("✕", "").trim();
       text.textContent = w;
-      label.querySelector(".chip-clear")?.remove();
+      label.querySelector(".chip__clear")?.remove();
       if (v) {
         const clear = document.createElement("span");
-        clear.className = "chip-clear";
+        clear.className = "chip__clear";
         clear.textContent = "✕";
         clear.setAttribute("aria-hidden", "true");
         clear.style.cssText = "display:inline-block;margin-left:8px;font-size:14px;line-height:1;vertical-align:1px;";
@@ -223,7 +223,7 @@
       if (c && chips.includes(c)) {
         if (c === more) expand();
         else {
-          setChip(c, !c.classList.contains("sel"));
+          setChip(c, !c.classList.contains("chip_selected"));
           apply();
         }
         return;

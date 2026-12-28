@@ -25,17 +25,17 @@
   // Иначе при первом открытии они все разом проигрывают анимацию появления.
   const activeStates = document.querySelectorAll(".state:not([hidden])");
   for (const s of activeStates)
-    for (const el of s.querySelectorAll(".n")) {
+    for (const el of s.querySelectorAll(".layer")) {
       const card =
         parseFloat(el.style.borderRadius) >= 10 &&
         parseFloat(el.style.width) >= 180 &&
         parseFloat(el.style.height) >= 80;
       const heading =
-        parseFloat(el.querySelector(":scope>.l>span")?.style.fontSize) >= 28;
+        parseFloat(el.querySelector(":scope>.text>span")?.style.fontSize) >= 28;
       if (
         !(card || heading || el.matches(".faq")) ||
         el.style.opacity ||
-        el.closest(".alt,.foot,[data-io]") ||
+        el.closest(".swap__hover,.layer_bleed,[data-io]") ||
         el.parentElement.closest(".faq") ||
         el.parentElement.closest("[data-io]")
       )
