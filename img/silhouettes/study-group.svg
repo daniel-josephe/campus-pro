@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 640" role="img" aria-labelledby="t d">
+<title id="t">Учебная группа</title><desc id="d">Нейтральные силуэты студентов за общим столом.</desc>
+<defs><linearGradient id="bg" x2="0" y2="1"><stop stop-color="#edf4ff"/><stop offset="1" stop-color="#bfd5ef"/></linearGradient><linearGradient id="shade" x2="0" y2="1"><stop stop-color="#315b9b"/><stop offset="1" stop-color="#142f60"/></linearGradient></defs>
+<rect width="900" height="640" fill="url(#bg)"/><circle cx="730" cy="120" r="95" fill="#fff" opacity=".22"/><path d="M0 450H900V640H0Z" fill="#9dbbe0" opacity=".5"/><path d="M70 55H830V390H70Z" fill="#fff" opacity=".18" stroke="#fff" stroke-width="8" stroke-opacity=".5"/><path d="M320 55V390M580 55V390" stroke="#fff" stroke-width="8" opacity=".4"/>
+<path d="M70 470H830L780 530H120Z" fill="#24477f"/><path d="M130 530V615M770 530V615" stroke="#24477f" stroke-width="20"/>
+<g fill="url(#shade)"><circle cx="220" cy="270" r="58"/><path d="M110 458Q120 348 220 348Q320 348 330 458Z"/><circle cx="450" cy="225" r="62"/><path d="M330 465Q340 335 450 335Q560 335 570 465Z"/><circle cx="680" cy="270" r="58"/><path d="M570 458Q580 348 680 348Q780 348 790 458Z"/></g>
+<g fill="#eaf2ff" opacity=".9"><path d="M365 435H535L550 470H350Z"/><path d="M145 440H290L305 470H130Z"/><path d="M610 440H755L770 470H595Z"/></g><g stroke="#d7e6fb" stroke-width="7" opacity=".9"><path d="M370 450H530M150 453H285M615 453H750"/></g></svg>
