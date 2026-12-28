@@ -1,7 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 640" role="img" aria-labelledby="t d">
-<title id="t">Студенческое сообщество</title><desc id="d">Силуэты студентов, общающихся за столом во дворе кампуса.</desc>
-<defs><linearGradient id="bg" x2="0" y2="1"><stop stop-color="#eaf3ff"/><stop offset="1" stop-color="#b8d0ed"/></linearGradient><linearGradient id="people" x2="0" y2="1"><stop stop-color="#315b9b"/><stop offset="1" stop-color="#142f60"/></linearGradient></defs>
-<rect width="900" height="640" fill="url(#bg)"/><path d="M0 370Q230 310 450 360T900 350V640H0Z" fill="#8fb1dc" opacity=".42"/><path d="M80 80H820V300H80Z" fill="#fff" opacity=".18" stroke="#fff" stroke-width="8"/><path d="M300 80V300M600 80V300" stroke="#fff" stroke-width="8" opacity=".35"/>
-<path d="M80 435H820L770 500H130Z" fill="#24477f"/><path d="M160 500V610M740 500V610" stroke="#24477f" stroke-width="18"/>
-<g fill="url(#people)"><circle cx="250" cy="250" r="52"/><path d="M155 420Q165 310 250 310Q335 310 345 420Z"/><circle cx="450" cy="220" r="55"/><path d="M350 425Q360 300 450 300Q540 300 550 425Z"/><circle cx="650" cy="250" r="52"/><path d="M555 420Q565 310 650 310Q735 310 745 420Z"/></g>
-<g fill="#eaf2ff" opacity=".95"><rect x="360" y="400" width="180" height="25" rx="6"/><path d="M190 430H315L330 455H175ZM585 430H710L725 455H570Z"/></g></svg>

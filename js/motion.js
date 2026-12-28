@@ -35,7 +35,7 @@
       if (
         !(card || heading || el.matches(".faq")) ||
         el.style.opacity ||
-        el.closest(".swap__hover,.layer_bleed,[data-io]") ||
+        el.closest(".swap__hover,.layer--bleed,[data-io]") ||
         el.parentElement.closest(".faq") ||
         el.parentElement.closest("[data-io]")
       )

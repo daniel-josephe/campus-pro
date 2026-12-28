@@ -102,15 +102,15 @@ function openMenu(name) {
     menu.innerHTML = MENUS[name];
     fit();
     const n = menu.firstElementChild;
-    n.classList.add("menu__panel_switching");
+    n.classList.add("menu__panel", "menu__panel--switching");
     n.offsetWidth;
-    n.classList.remove("menu__panel_switching");
+    n.classList.remove("menu__panel--switching");
   };
   if (menu.hidden) {
-    menu.classList.add("menu_hidden");
+    menu.classList.add("menu--hidden");
     menu.hidden = false;
     show();
-    menu.classList.remove("menu_hidden");
+    menu.classList.remove("menu--hidden");
   } else {
     // При переключении разделов не скрываем весь оверлей меню.
     // Подменяем только содержимое и плавно показываем новый экран.
@@ -124,15 +124,15 @@ function close(immediate = false) {
   if (immediate) {
     menu.hidden = true;
     menu.innerHTML = "";
-    menu.classList.remove("menu_hidden");
+    menu.classList.remove("menu--hidden");
     return;
   }
 
-  menu.classList.add("menu_hidden");
+  menu.classList.add("menu--hidden");
   timer = setTimeout(() => {
     menu.hidden = true;
     menu.innerHTML = "";
-    menu.classList.remove("menu_hidden");
+    menu.classList.remove("menu--hidden");
   }, ms(250));
 }
 
@@ -142,16 +142,16 @@ addEventListener("pagehide", () => {
   clearTimeout(timer);
   menu.hidden = true;
   menu.innerHTML = "";
-  menu.classList.remove("menu_hidden");
+  menu.classList.remove("menu--hidden");
 });
 const top_ = (e) => parseFloat(e.style.top),
   h_ = (e) => parseFloat(e.style.height);
 function toggle(f) {
-  const on = f.classList.toggle("faq_open");
+  const on = f.classList.toggle("faq--open");
   f.setAttribute("aria-expanded", on);
   const d = (on ? 1 : -1) * (f.dataset.oh - f.dataset.h),
     move = (el, k, v) => {
-      el.classList.add("layer_moving");
+      el.classList.add("layer--moving");
       el.style[k] = v + "px";
     };
   for (
@@ -178,7 +178,7 @@ function leave(go) {
   go();
 }
 addEventListener("pageshow", (e) => {
-  document.body.classList.remove("layer_leaving");
+  document.body.classList.remove("page-body--leaving");
   if (e.persisted && !still)
     page.animate([{ opacity: 0 }, { opacity: 1 }], {
       duration: 160,
@@ -195,7 +195,7 @@ let switching = false;
 function isStoryCard(el) {
   return (
     el?.classList.contains("layer") &&
-    el.classList.contains("layer_clipped") &&
+    el.classList.contains("layer--clipped") &&
     (el.tagName === "A" || el.tagName === "DIV")
   );
 }
@@ -216,7 +216,7 @@ function findStoryCarousel(state, link) {
       node.classList.add("story-carousel");
       for (const card of children)
         if (isStoryCard(card) && card.tagName !== "A")
-          card.classList.add("story-carousel__card_expanded");
+          card.classList.add("story-carousel__card", "story-carousel__card--expanded");
       return node;
     }
   }

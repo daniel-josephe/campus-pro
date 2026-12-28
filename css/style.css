@@ -123,7 +123,7 @@ button.layer,
   outline: 2px solid #06f;
   outline-offset: 2px;
 }
-.layer_clipped {
+.layer--clipped {
   overflow: hidden;
 }
 .text {
@@ -138,7 +138,7 @@ button.layer,
 
 /* Исправление пробелов в текстовых блоках страницы абитуриентам. */
 .faq .text,
-.text-block_wrap .text {
+.text-block--wrap .text {
   white-space: normal;
 }
 .layer__border {
@@ -151,19 +151,19 @@ svg {
   position: absolute;
   overflow: visible;
 }
-.layer_clickable,
+.layer--clickable,
 .chip {
   cursor: pointer;
 }
-.text_truncated {
+.text--truncated {
   max-width: 155px;
   overflow: hidden;
   text-overflow: ellipsis;
 }
-.text_truncated span {
+.text--truncated span {
   white-space: pre;
 }
-.layer_picked span {
+.layer--picked span {
   color: rgb(36, 71, 214) !important;
 }
 .state[hidden],
@@ -173,10 +173,10 @@ svg {
 .state > .layer > .layer:first-child {
   z-index: 1;
 }
-.chip.chip_selected {
+.chip.chip--selected {
   background: rgb(12, 27, 51) !important;
 }
-.chip.chip_selected span {
+.chip.chip--selected span {
   color: #fff !important;
 }
 
@@ -201,10 +201,10 @@ svg {
   visibility: visible;
 }
 .faq__opened,
-.faq.faq_open > .faq__closed {
+.faq.faq--open > .faq__closed {
   display: none;
 }
-.faq.faq_open > .faq__opened {
+.faq.faq--open > .faq__opened {
   display: block;
 }
 .menu {
@@ -212,7 +212,7 @@ svg {
   inset: 0;
   overflow: auto;
   background: rgba(0, 0, 0, 0.4);
-  z-index: 9;
+  z-index: 30;
 }
 .menu[hidden] {
   display: none;
@@ -220,14 +220,14 @@ svg {
 
 /* Хлебные крошки расписания: фиксированная ширина первой части
    не даёт пункту «→ Учёба» сдвигаться между состояниями календаря. */
-.breadcrumbs_fixed .text > span:first-child {
+.breadcrumbs--fixed .text > span:first-child {
   display: inline-block;
   width: 173.35px;
   white-space: pre;
   vertical-align: top;
 }
 
-.breadcrumbs_fixed .text > span:nth-child(2) {
+.breadcrumbs--fixed .text > span:nth-child(2) {
   display: inline-block;
   position: static;
   padding-left: 5px;
@@ -242,8 +242,8 @@ svg {
 }
 
 /* Фон футера должен выходить за границы 1440px-контейнера на широком экране. */
-.state[data-state="postuplenie"] > .layer.layer_clipped,
-.state[data-state="kalendar-priema"] > .layer.layer_clipped {
+.state[data-state="postuplenie"] > .layer.layer--clipped,
+.state[data-state="kalendar-priema"] > .layer.layer--clipped {
   overflow: visible;
 }
 
@@ -251,10 +251,6 @@ svg {
 .tile-grid > a {
   border-radius: 22px !important;
   overflow: hidden;
-}
-
-.tile-grid > a:hover {
-  background: rgb(36, 71, 214) !important;
 }
 
 
@@ -265,4 +261,9 @@ svg {
 }
 .address-title .text span {
   display: block;
+}
+
+/* Строки футера не переносятся на страницах, где тексту разрешён перенос. */
+.state .site-footer .text {
+  white-space: pre;
 }

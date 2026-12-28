@@ -1,6 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 640" role="img" aria-labelledby="t d">
-<title id="t">Научная команда</title><desc id="d">Силуэты команды исследователей у лабораторного стола.</desc>
-<defs><linearGradient id="bg" x2="0" y2="1"><stop stop-color="#eef5ff"/><stop offset="1" stop-color="#bed5ef"/></linearGradient><linearGradient id="people" x2="0" y2="1"><stop stop-color="#315b9b"/><stop offset="1" stop-color="#142f60"/></linearGradient></defs>
-<rect width="900" height="640" fill="url(#bg)"/><circle cx="735" cy="115" r="115" fill="#fff" opacity=".22"/><path d="M60 75H840V370H60Z" fill="#fff" opacity=".22" stroke="#fff" stroke-width="8"/><path d="M320 75V370M580 75V370" stroke="#fff" stroke-width="8" opacity=".3"/><path d="M65 455H835V510H65Z" fill="#24477f"/><path d="M130 510V620M770 510V620" stroke="#24477f" stroke-width="18"/>
-<g fill="url(#people)"><circle cx="210" cy="230" r="48"/><path d="M130 430Q135 315 210 315Q285 315 290 430Z"/><circle cx="450" cy="205" r="52"/><path d="M360 430Q365 300 450 300Q535 300 540 430Z"/><circle cx="690" cy="230" r="48"/><path d="M610 430Q615 315 690 315Q765 315 770 430Z"/></g>
-<g fill="#e9f2fd" opacity=".96"><path d="M365 455V390H415V455Z"/><path d="M380 390V345H400V390Z"/><path d="M475 455V405H525V455Z"/><path d="M490 405V365H510V405Z"/><path d="M555 455H605L590 420H570Z"/></g></svg>

@@ -1,9 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 240" role="img" aria-label="Нейтральный знак партнёра">
-<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#234f82"/><stop offset="1" stop-color="#56b5df"/></linearGradient></defs>
-<rect width="480" height="240" rx="18" fill="#f3f7fb"/>
-<g fill="url(#g)">
-<rect x="176" y="58" width="56" height="56" rx="12"/>
-<rect x="248" y="58" width="56" height="56" rx="12" opacity=".72"/>
-<rect x="176" y="130" width="56" height="56" rx="12" opacity=".72"/>
-<rect x="248" y="130" width="56" height="56" rx="12"/>
-</g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 240" preserveAspectRatio="xMidYMid slice"><title>Абстрактная композиция</title><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#0c4a6e"/><stop offset="1" stop-color="#38bdf8"/></linearGradient></defs><rect width="480" height="240" fill="url(#g)"/><polygon fill="#05193c" fill-opacity=".23" points="0,0 198,0 0,146"/><polygon fill="#05193c" fill-opacity=".23" points="480,240 480,72 287,240"/><rect x="333" y="53" width="141" height="141" rx="18" fill="#fff" fill-opacity="0.18"/><circle cx="310" cy="200" r="69" fill="#fff" fill-opacity="0.11"/><rect x="219" y="136" width="122" height="122" rx="15" fill="#fff" fill-opacity="0.16"/><rect x="218" y="66" width="80" height="80" rx="10" fill="#fff" fill-opacity="0.17"/><circle cx="301" cy="237" r="59" fill="#fff" fill-opacity="0.17"/><rect x="429" y="128" width="75" height="75" rx="9" fill="#fff" fill-opacity="0.22"/></svg>

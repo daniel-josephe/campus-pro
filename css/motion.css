@@ -5,7 +5,7 @@ html {
 .page {
   width: 1440px;
 }
-.layer_bleed {
+.layer--bleed {
   clip-path: inset(0 -100vmax);
 }
 .page {
@@ -19,7 +19,7 @@ html {
 .menu {
   transition: opacity 0.25s ease-in-out;
 }
-.menu.menu_hidden {
+.menu.menu--hidden {
   opacity: 0;
 }
 .menu > .layer {
@@ -27,8 +27,8 @@ html {
     opacity 0.15s ease-in-out,
     translate 0.15s ease-in-out;
 }
-.menu.menu_hidden > .layer,
-.menu > .layer.menu__panel_switching {
+.menu.menu--hidden > .layer,
+.menu > .layer.menu__panel--switching {
   opacity: 0;
   translate: 0 -10px;
 }
@@ -62,15 +62,15 @@ html {
     visibility 0.25s;
 }
 .faq > .faq__opened,
-.faq.faq_open > .faq__closed {
+.faq.faq--open > .faq__closed {
   opacity: 0;
   visibility: hidden;
 }
-.faq.faq_open > .faq__opened {
+.faq.faq--open > .faq__opened {
   opacity: 1;
   visibility: visible;
 }
-.layer_moving {
+.layer--moving {
   transition:
     top 0.25s ease-in-out,
     height 0.25s ease-in-out;
@@ -99,39 +99,39 @@ body.error-page {
 }
 
 /* Первый блок «Менеджер интернет-проектов»: обычное состояние вместо постоянно активного синего. */
-.profession-card_plain {
+.profession-card--plain {
   background: #fff !important;
 }
-.profession-card_plain .text span {
+.profession-card--plain .text span {
   color: #0b1b33 !important;
 }
-.profession-card_plain i.layer__border {
+.profession-card--plain i.layer__border {
   border-color: #0b1b33 !important;
 }
 
 /* Первый блок профессий использует тот же синий hover-фон, что и остальные. */
-.profession-card_accent {
+.profession-card--accent {
   background: #2447d6 !important;
 }
 
 /* При наведении текст первого блока профессий всегда белый. */
-.profession-card_accent .text span {
+.profession-card--accent .text span {
   color: #fff !important;
 }
 
 
 /* Карусели «Новости» и «История»: расширяем нижний текстовый блок
    и его вложенные контейнеры, чтобы ширина не ограничивалась 795px. */
-.story-carousel__card_expanded > .layer:last-child,
-.story-carousel__card_expanded > .layer:last-child > .layer:nth-child(2),
-.story-carousel__card_expanded > .layer:last-child > .layer:nth-child(2) > .layer,
-.story-carousel__card_expanded > .layer:last-child > .layer:nth-child(2) > .layer > .layer {
+.story-carousel__card--expanded > .layer:last-child,
+.story-carousel__card--expanded > .layer:last-child > .layer:nth-child(2),
+.story-carousel__card--expanded > .layer:last-child > .layer:nth-child(2) > .layer,
+.story-carousel__card--expanded > .layer:last-child > .layer:nth-child(2) > .layer > .layer {
   width: 810px !important;
 }
 
 /* В заголовках и описаниях раскрытых карточек схлопываем форматирующие
    пробелы HTML, чтобы переносы строк исходной разметки не сжимали текст. */
-.story-carousel__card_expanded > .layer:last-child > .layer:nth-child(2) .text {
+.story-carousel__card--expanded > .layer:last-child > .layer:nth-child(2) .text {
   white-space: normal !important;
 }
 
@@ -158,11 +158,11 @@ body.error-page {
 }
 
 /* Изображения остаются под синим слоем, а подписи и стрелки — над ним. */
-.cabinet-grid > a > .layer_clipped {
+.cabinet-grid > a > .layer--clipped {
   z-index: 0;
 }
 
-.cabinet-grid > a > .layer:not(.layer_clipped) {
+.cabinet-grid > a > .layer:not(.layer--clipped) {
   z-index: 2;
 }
 
@@ -178,15 +178,15 @@ body.error-page {
 }
 
 /* Скругляем обёртки изображений и сами слои с фоновыми картинками. */
-.cabinet-grid > a .layer_clipped,
-.rounded-grid > a .layer_clipped,
+.cabinet-grid > a .layer--clipped,
+.rounded-grid > a .layer--clipped,
 .cabinet-grid > a [style*="url(img/"],
 .rounded-grid > a [style*="url(img/"] {
   border-radius: 22px !important;
 }
 
-.cabinet-grid > a .layer_clipped,
-.rounded-grid > a .layer_clipped {
+.cabinet-grid > a .layer--clipped,
+.rounded-grid > a .layer--clipped {
   overflow: hidden !important;
 }
 
@@ -222,10 +222,10 @@ body.error-page {
   opacity: 1;
 }
 
-.overlay-grid > a > .layer_clipped {
+.overlay-grid > a > .layer--clipped {
   z-index: 0;
 }
 
-.overlay-grid > a > .layer:not(.layer_clipped) {
+.overlay-grid > a > .layer:not(.layer--clipped) {
   z-index: 2;
 }

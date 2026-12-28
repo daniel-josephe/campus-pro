@@ -46,7 +46,7 @@
   const reset = q(".layer", empty).filter(
     (n) => n.textContent.trim() === "Сбросить фильтры",
   )[0];
-  reset.classList.add("layer_clickable");
+  reset.classList.add("layer--clickable");
   reset.tabIndex = 0;
   reset.setAttribute("role", "button");
   empty.style.top = "0";
@@ -117,7 +117,7 @@
       chips
         .filter(
           (c) =>
-            c.classList.contains("chip_selected") &&
+            c.classList.contains("chip--selected") &&
             groups[k].includes(word(c).replace("✕", "").trim()),
         )
         .map((c) => word(c).replace("✕", "").trim().toLowerCase());
@@ -170,10 +170,10 @@
       if (!picked[i]) return;
       const l = q(".text", p).filter((x) => x.textContent.trim() !== "✕");
       l[0].firstElementChild.textContent = picked[i].title;
-      l[0].classList.add("text_truncated");
+      l[0].classList.add("text--truncated");
       l.slice(1).forEach((x) => (x.style.display = "none"));
       p.dataset.drop = i;
-      p.classList.add("layer_clickable");
+      p.classList.add("layer--clickable");
     });
   }
   const toggles = [];
@@ -181,7 +181,7 @@
     const lab = q(".text", d.el).find((l) => l.textContent.trim() === "сравнить");
     const hit = lab.closest(".layer").parentElement;
     const title = q(".text", d.el)[1].textContent.trim();
-    hit.classList.add("layer_clickable", "layer_compare");
+    hit.classList.add("layer--clickable", "layer--compare");
     hit.tabIndex = 0;
     hit.setAttribute("role", "button");
     toggles.push({ hit, title });
@@ -191,13 +191,13 @@
     if (i >= 0) picked.splice(i, 1);
     else if (picked.length < 3) picked.push(t);
     toggles.forEach((x) => {
-      x.hit.classList.toggle("layer_picked", picked.includes(x));
+      x.hit.classList.toggle("layer--picked", picked.includes(x));
       x.hit.setAttribute("aria-pressed", picked.includes(x));
     });
     apply();
   }
   const setChip = (c, v) => {
-    c.classList.toggle("chip_selected", v);
+    c.classList.toggle("chip--selected", v);
     c.setAttribute("aria-pressed", v);
     if (c !== more) {
       const label = q(".text", c).at(-1);
@@ -223,7 +223,7 @@
       if (c && chips.includes(c)) {
         if (c === more) expand();
         else {
-          setChip(c, !c.classList.contains("chip_selected"));
+          setChip(c, !c.classList.contains("chip--selected"));
           apply();
         }
         return;

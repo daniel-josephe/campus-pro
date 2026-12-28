@@ -48,7 +48,7 @@
       // восстанавливаем её отдельно, не затрагивая кнопку меню.
       if (!accountButton) {
         accountButton = document.createElement("a");
-        accountButton.className = "layer layer_clickable";
+        accountButton.className = "layer layer--clickable";
         accountButton.style.cssText =
           "width:67px;height:44px;left:1333px;top:17.5px;" +
           "background:linear-gradient(rgba(36,71,214,1),rgba(36,71,214,1));" +
