@@ -1,0 +1,36 @@
+name: Temporary homepage visual check
+
+on:
+  push:
+    branches: [main]
+
+jobs:
+  screenshot:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Install Chromium
+        run: npx --yes playwright@1.57.0 install --with-deps chromium
+      - name: Start static server
+        run: |
+          python3 -m http.server 4173 --directory . >/tmp/campuspro-server.log 2>&1 &
+          for i in {1..20}; do
+            curl -fsS http://127.0.0.1:4173/index.html >/dev/null && exit 0
+            sleep 1
+          done
+          cat /tmp/campuspro-server.log
+          exit 1
+      - name: Capture desktop and mobile layouts
+        run: |
+          npx --yes playwright@1.57.0 screenshot --browser chromium --viewport-size="1440,1000" --full-page --wait-for-timeout=1800 http://127.0.0.1:4173/index.html homepage-desktop.png
+          npx --yes playwright@1.57.0 screenshot --browser chromium --viewport-size="390,844" --full-page --wait-for-timeout=1800 http://127.0.0.1:4173/index.html homepage-mobile.png
+      - uses: actions/upload-artifact@v4
+        with:
+          name: campuspro-homepage-screenshots
+          path: |
+            homepage-desktop.png
+            homepage-mobile.png
+          retention-days: 1
