@@ -42,16 +42,44 @@
       header.style.zIndex = "10";
 
       // Resolve the account icon from the shared header location, not the current page URL.
-      const accountButton = header.querySelector('a[href="lichnyy-kabinet.html"]');
-      if (accountButton) {
-        accountButton.style.display = "block";
-        accountButton.style.visibility = "visible";
-        accountButton.style.opacity = "1";
-        accountButton.style.zIndex = "20";
-        accountButton.style.pointerEvents = "auto";
+      let accountButton = header.querySelector('a[href="lichnyy-kabinet.html"]');
+
+      // Если в локальной копии header.html отсутствует ссылка личного кабинета,
+      // восстанавливаем её отдельно, не затрагивая кнопку меню.
+      if (!accountButton) {
+        accountButton = document.createElement("a");
+        accountButton.className = "n p";
+        accountButton.style.cssText =
+          "width:67px;height:44px;left:1333px;top:17.5px;" +
+          "background:linear-gradient(rgba(36,71,214,1),rgba(36,71,214,1));" +
+          "border-radius:12px;";
+        accountButton.href = "lichnyy-kabinet.html";
+        accountButton.setAttribute("aria-label", "Личный кабинет");
+
+        const iconContainer = document.createElement("div");
+        iconContainer.className = "n";
+        iconContainer.style.cssText =
+          "width:21px;height:24px;left:23px;top:10px";
+
+        const avatar = document.createElement("img");
+        avatar.src = new URL("img/avatar.svg", headerUrl).href;
+        avatar.alt = "";
+        avatar.setAttribute("aria-hidden", "true");
+        avatar.style.cssText =
+          "position:absolute;left:0;top:0;width:21px;height:24px;display:block";
+
+        iconContainer.appendChild(avatar);
+        accountButton.appendChild(iconContainer);
+        header.appendChild(accountButton);
       }
 
-      const accountAvatar = accountButton && accountButton.querySelector("img");
+      accountButton.style.display = "block";
+      accountButton.style.visibility = "visible";
+      accountButton.style.opacity = "1";
+      accountButton.style.zIndex = "20";
+      accountButton.style.pointerEvents = "auto";
+
+      const accountAvatar = accountButton.querySelector("img");
       if (accountAvatar) {
         accountAvatar.src = new URL("img/avatar.svg", headerUrl).href;
       }
