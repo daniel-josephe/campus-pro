@@ -14,6 +14,22 @@
         white-space: normal !important;
         transform: none !important;
       }
+
+      /* На главной текст переносится только внутри доступной ширины своего
+         блока, а не выходит за его правую границу. */
+      .state[data-state="index"] .l {
+        right: 0;
+        white-space: normal;
+        overflow-wrap: break-word;
+        word-break: normal;
+        height: auto;
+      }
+
+      /* Заголовок карточки был шире контейнера примерно на 5 px:
+         теперь обе строки занимают свои отдельные строки без наложения. */
+      #n1001-249 {
+        width: 280px !important;
+      }
     </style>
   </head>
   <body>
