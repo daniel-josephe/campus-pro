@@ -6,7 +6,7 @@
     grid = el("1030-201"),
     box = el("1030-140"),
     main = el("1030-131"),
-    foot = el("1030-445"),
+    findFooter = () => main.closest(".state").firstElementChild.querySelector(":scope > .site-footer"),
     page = main.parentElement,
     start = el("1029-141");
   const cards = q(":scope>.n", grid),
@@ -56,7 +56,7 @@
     box: px(box),
     main: px(main),
     page: px(page),
-    foot: parseFloat(foot.style.top),
+    foot: parseFloat(main.closest(".state").firstElementChild.style.height) - 404,
   };
   const initW = new Map(chips.map((c) => [c, parseFloat(c.style.width)]));
   const aside = el("1030-141"),
@@ -151,7 +151,8 @@
     box.style.height = h + "px";
     main.style.height = baseH.main + d + "px";
     page.style.height = baseH.page + d + "px";
-    foot.style.top = baseH.foot + d + "px";
+    const foot = findFooter();
+    if (foot) foot.style.top = baseH.foot + d + "px";
   }
   const picked = [];
   const pills = q(".n", bar).filter((c) =>

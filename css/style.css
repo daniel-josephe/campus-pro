@@ -262,3 +262,12 @@ svg {
   background: rgb(36, 71, 214) !important;
 }
 
+
+/* Адрес в карточке «Как добраться»: равные интервалы между строками. */
+#n1001-401 .l,
+#n1001-401 .l span {
+  line-height: 34px !important;
+}
+#n1001-401 .l span {
+  display: block;
+}

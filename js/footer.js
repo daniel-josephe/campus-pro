@@ -21,6 +21,7 @@
       if (!Number.isFinite(canvasHeight)) continue;
 
       const footer = source.cloneNode(true);
+      footer.classList.add("site-footer");
       footer.style.top = `${canvasHeight - 404}px`;
 
       // На странице ошибки футер добавляется после блока 404.
