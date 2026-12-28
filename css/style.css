@@ -246,11 +246,6 @@ svg {
   white-space: normal;
 }
 
-/* Футер страницы «Поступление»: не переносить длинную ссылку. */
-#n1029-1470 .l {
-  white-space: nowrap;
-}
-
 /* Фон футера должен выходить за границы 1440px-контейнера на широком экране. */
 .state[data-state="postuplenie"] > .n.clip,
 .state[data-state="kalendar-priema"] > .n.clip {
