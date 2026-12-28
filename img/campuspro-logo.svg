@@ -1,12 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="282" height="102" viewBox="0 0 282 102" role="img" aria-labelledby="title">
-  <title id="title">CampusPro University</title>
-  <g transform="translate(6 17)">
-    <rect x="0" y="0" width="31" height="31" rx="8" fill="#2447D6"/>
-    <rect x="38" y="0" width="31" height="31" rx="8" fill="#0B1B33" opacity=".92"/>
-    <rect x="0" y="38" width="31" height="31" rx="8" fill="#0B1B33" opacity=".92"/>
-    <rect x="38" y="38" width="31" height="31" rx="8" fill="#2447D6"/>
-    <path d="M31 0H38V31H31ZM0 31H31V38H0Z" fill="#F3F5F9"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="282" height="102" viewBox="0 0 282 102" role="img" aria-labelledby="logo-title">
+  <title id="logo-title">CampusPro University</title>
+  <g transform="translate(9 24)">
+    <rect x="0" y="0" width="25" height="25" rx="6" fill="#2447D6"/>
+    <rect x="30" y="0" width="25" height="25" rx="6" fill="#0B1B33"/>
+    <rect x="0" y="30" width="25" height="25" rx="6" fill="#0B1B33"/>
+    <rect x="30" y="30" width="25" height="25" rx="6" fill="#2447D6"/>
+    <path d="M25 0H30V25H25ZM0 25H25V30H0Z" fill="#F3F5F9"/>
   </g>
-  <text x="88" y="53" fill="#0B1B33" font-family="Arial, Helvetica, sans-serif" font-size="38" font-weight="700" letter-spacing="-1.2">CampusPro</text>
-  <text x="90" y="78" fill="#2447D6" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" letter-spacing="2.1">UNIVERSITY</text>
+  <text x="78" y="48" fill="#0B1B33" font-family="Arial, Helvetica, sans-serif" font-size="34" font-weight="700" letter-spacing="-1" textLength="185" lengthAdjust="spacingAndGlyphs">CampusPro</text>
+  <text x="80" y="70" fill="#2447D6" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" letter-spacing="2" textLength="132" lengthAdjust="spacingAndGlyphs">UNIVERSITY</text>
 </svg>
